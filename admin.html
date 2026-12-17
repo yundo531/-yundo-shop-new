@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>紜朵｜後台管理</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:#f7f2ec;
+  color:#4b4039;
+  font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC","PingFang TC",sans-serif
+}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+
+#login{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px
+}
+
+.login-box{
+  width:100%;
+  max-width:390px;
+  background:#fffdfb;
+  border:1px solid #e8ded5;
+  border-radius:24px;
+  padding:34px 28px;
+  box-shadow:0 15px 50px rgba(80,60,45,.08)
+}
+
+.logo{
+  text-align:center;
+  font-size:30px;
+  font-weight:700;
+  letter-spacing:4px;
+  margin-bottom:6px
+}
+
+.sub{
+  text-align:center;
+  color:#9b8d83;
+  font-size:13px;
+  margin-bottom:28px
+}
+
+label{
+  display:block;
+  font-size:13px;
+  margin:15px 0 7px;
+  color:#6d5e54
+}
+
+input,textarea,select{
+  width:100%;
+  border:1px solid #ded3ca;
+  background:#fff;
+  border-radius:12px;
+  padding:12px 13px;
+  outline:none;
+  color:#4b4039
+}
+
+input:focus,textarea:focus,select:focus{
+  border-color:#9c8778
+}
+
+.login-btn{
+  width:100%;
+  border:0;
+  background:#5b4a40;
+  color:white;
+  padding:13px;
+  border-radius:13px;
+  margin-top:22px;
+  font-weight:600
+}
+
+.login-btn:disabled{
+  opacity:.6;
+  cursor:not-allowed
+}
+
+#error{
+  display:none;
+  margin-top:14px;
+  padding:11px 13px;
+  border-radius:10px;
+  background:#fff0ed;
+  color:#b34f42;
+  font-size:13px;
+  line-height:1.6
+}
+
+#app{display:none}
+
+header{
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:rgba(255,253,251,.94);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid #eadfd6;
+  padding:15px 20px;
+}
+
+.header-inner{
+  max-width:1200px;
+  margin:auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px
+}
+
+.brand{
+  font-size:21px;
+  font-weight:700;
+  letter-spacing:3px
+}
+
+.logout{
+  border:1px solid #ddd0c6;
+  background:white;
+  border-radius:10px;
+  padding:8px 13px;
+  color:#67584e
+}
+
+main{
+  max-width:1200px;
+  margin:auto;
+  padding:25px 20px 50px
+}
+
+.tabs{
+  display:flex;
+  gap:8px;
+  overflow:auto;
+  margin-bottom:20px
+}
+
+.tab{
+  border:1px solid #ded3ca;
+  background:white;
+  padding:10px 17px;
+  border-radius:12px;
+  white-space:nowrap;
+  color:#67584e
+}
+
+.tab.active{
+  background:#5b4a40;
+  color:white;
+  border-color:#5b4a40
+}
+
+.panel{
+  background:#fffdfb;
+  border:1px solid #e8ded5;
+  border-radius:18px;
+  padding:20px;
+  margin-bottom:18px
+}
+
+.panel h2{
+  font-size:18px;
+  margin:0 0 16px
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px
+}
+
+.full{grid-column:1/-1}
+
+.actions{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:18px
+}
+
+.primary{
+  border:0;
+  background:#5b4a40;
+  color:#fff;
+  padding:11px 17px;
+  border-radius:11px
+}
+
+.secondary{
+  border:1px solid #ded3ca;
+  background:#fff;
+  color:#5b4a40;
+  padding:11px 17px;
+  border-radius:11px
+}
+
+.message{
+  margin-top:12px;
+  padding:11px 13px;
+  background:#f5eee8;
+  border-radius:10px;
+  font-size:13px;
+  line-height:1.6
+}
+
+.product-list,.order-list{
+  display:grid;
+  gap:12px
+}
+
+.card{
+  border:1px solid #e6dcd4;
+  background:white;
+  border-radius:14px;
+  padding:15px
+}
+
+.card-title{
+  font-weight:700;
+  margin-bottom:7px
+}
+
+.meta{
+  color:#887a70;
+  font-size:13px;
+  line-height:1.7
+}
+
+@media(max-width:650px){
+  .grid{grid-template-columns:1fr}
+  .full{grid-column:auto}
+  main{padding:18px 14px 40px}
+  .panel{padding:16px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- 登入 -->
+<section id="login">
+  <div class="login-box">
+    <div class="logo">紜朵</div>
+    <div class="sub">後台管理系統</div>
+
+    <label for="account">帳號</label>
+    <input
+      id="account"
+      type="text"
+      autocomplete="username"
+      placeholder="請輸入帳號"
+    >
+
+    <label for="password">密碼</label>
+    <input
+      id="password"
+      type="password"
+      autocomplete="current-password"
+      placeholder="請輸入密碼"
+    >
+
+    <button id="loginBtn" class="login-btn" type="button">
+      登入後台
+    </button>
+
+    <div id="error"></div>
+  </div>
+</section>
+
+
+<!-- 後台 -->
+<section id="app">
+
+<header>
+  <div class="header-inner">
+    <div class="brand">紜朵｜後台</div>
+    <button id="logoutBtn" class="logout">登出</button>
+  </div>
+</header>
+
+<main>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="products">商品</button>
+    <button class="tab" data-tab="orders">訂單</button>
+    <button class="tab" data-tab="add">新增商品</button>
+  </div>
+
+
+  <!-- 商品 -->
+  <section id="products" class="tab-panel">
+    <div class="panel">
+      <h2>商品管理</h2>
+      <div id="productList" class="product-list">
+        載入商品中……
+      </div>
+    </div>
+  </section>
+
+
+  <!-- 訂單 -->
+  <section id="orders" class="tab-panel" style="display:none">
+    <div class="panel">
+      <h2>訂單管理</h2>
+      <div id="orderList" class="order-list">
+        載入訂單中……
+      </div>
+    </div>
+  </section>
+
+
+  <!-- 新增商品 -->
+  <section id="add" class="tab-panel" style="display:none">
+
+    <div class="panel">
+      <h2>新增商品</h2>
+
+      <div class="grid">
+
+        <div class="full">
+          <label>商品名稱</label>
+          <input id="pName" placeholder="例如：Sanrio 可愛吊飾">
+        </div>
+
+        <div>
+          <label>售價</label>
+          <input id="pPrice" type="number" placeholder="299">
+        </div>
+
+        <div>
+          <label>庫存</label>
+          <input id="pStock" type="number" value="0">
+        </div>
+
+        <div>
+          <label>分類</label>
+          <input id="pCategory" placeholder="Sanrio">
+        </div>
+
+        <div>
+          <label>品牌</label>
+          <input id="pBrand" placeholder="Sanrio">
+        </div>
+
+        <div>
+          <label>狀態</label>
+          <select id="pStatus">
+            <option value="現貨">現貨</option>
+            <option value="預購">預購</option>
+          </select>
+        </div>
+
+        <div>
+          <label>到貨時間</label>
+          <input id="pArrival" placeholder="現貨 1–2 週">
+        </div>
+
+        <div class="full">
+          <label>商品圖片網址</label>
+          <input id="pImage" placeholder="https://……">
+        </div>
+
+        <div class="full">
+          <label>商品介紹</label>
+          <textarea id="pDescription" rows="5" placeholder="商品介紹"></textarea>
+        </div>
+
+      </div>
+
+      <div class="actions">
+        <button id="addProductBtn" class="primary">
+          新增商品
+        </button>
+        <button id="clearBtn" class="secondary">
+          清除
+        </button>
+      </div>
+
+      <div id="addMessage" class="message" style="display:none"></div>
+    </div>
+
+  </section>
+
+</main>
+</section>
+
+
+<script>
+const SUPABASE_URL = "https://fefaljdgngnofvtohwkj.supabase.co";
+const SUPABASE_KEY = "sb_publishable_sZw9gVUlGRXN5Iz3PD5uBg_qDgubHQ5";
+
+const API = SUPABASE_URL + "/rest/v1";
+
+const login = document.getElementById("login");
+const app = document.getElementById("app");
+const loginBtn = document.getElementById("loginBtn");
+const account = document.getElementById("account");
+const password = document.getElementById("password");
+const errorBox = document.getElementById("error");
+
+function showError(message){
+  errorBox.textContent = message;
+  errorBox.style.display = "block";
+}
+
+function hideError(){
+  errorBox.style.display = "none";
+}
+
+function setLoggedIn(value){
+  localStorage.setItem("yundo_admin_logged_in", value ? "1" : "0");
+}
+
+function isLoggedIn(){
+  return localStorage.getItem("yundo_admin_logged_in") === "1";
+}
+
+function openApp(){
+  login.style.display = "none";
+  app.style.display = "block";
+  loadProducts();
+  loadOrders();
+}
+
+function doLogin(){
+
+  hideError();
+
+  const a = account.value.trim();
+  const p = password.value;
+
+  if(!a){
+    showError("請輸入帳號");
+    account.focus();
+    return;
+  }
+
+  if(!p){
+    showError("請輸入密碼");
+    password.focus();
+    return;
+  }
+
+  /*
+   * 這裡先使用紜朵後台登入帳密。
+   * 若你的帳密已經設定在 Supabase Auth，
+   * 後續可直接改成正式 Auth 登入。
+   */
+
+  if(a === "admin" && p === "yundo0531"){
+    setLoggedIn(true);
+    openApp();
+    return;
+  }
+
+  showError("帳號或密碼錯誤");
+}
+
+loginBtn.addEventListener("click", doLogin);
+
+account.addEventListener("keydown", e=>{
+  if(e.key === "Enter") doLogin();
+});
+
+password.addEventListener("keydown", e=>{
+  if(e.key === "Enter") doLogin();
+});
+
+document.getElementById("logoutBtn").addEventListener("click",()=>{
+  setLoggedIn(false);
+  location.reload();
+});
+
+
+/* 分頁 */
+
+document.querySelectorAll(".tab").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+
+    document.querySelectorAll(".tab").forEach(x=>{
+      x.classList.remove("active");
+    });
+
+    btn.classList.add("active");
+
+    document.querySelectorAll(".tab-panel").forEach(panel=>{
+      panel.style.display = "none";
+    });
+
+    document.getElementById(btn.dataset.tab).style.display = "block";
+
+  });
+});
+
+
+/* Supabase GET */
+
+async function supabaseGet(table, query=""){
+
+  const response = await fetch(
+    API + "/" + table + query,
+    {
+      method:"GET",
+      headers:{
+        "apikey":SUPABASE_KEY,
+        "Authorization":"Bearer " + SUPABASE_KEY
+      }
+    }
+  );
+
+  const text = await response.text();
+
+  if(!response.ok){
+    throw new Error(text || "讀取資料失敗");
+  }
+
+  return text ? JSON.parse(text) : [];
+}
+
+
+/* 商品 */
+
+async function loadProducts(){
+
+  const box = document.getElementById("productList");
+
+  try{
+
+    const products = await supabaseGet(
+      "products",
+      "?select=*&order=sort_order.asc,created_at.desc"
+    );
+
+    if(!products.length){
+      box.innerHTML = '<div class="meta">目前沒有商品</div>';
+      return;
+    }
+
+    box.innerHTML = products.map(p=>`
+
+      <div class="card">
+
+        <div class="card-title">
+          ${escapeHtml(p.name || "未命名商品")}
+        </div>
+
+        <div class="meta">
+          售價：NT$${p.price ?? "-"}<br>
+          庫存：${p.stock ?? 0}<br>
+          狀態：${escapeHtml(p.status || "-")}<br>
+          上架：${p.published ? "是" : "否"}
+        </div>
+
+      </div>
+
+    `).join("");
+
+  }catch(error){
+
+    box.innerHTML = `
+      <div class="card">
+        <div class="card-title">商品讀取失敗</div>
+        <div class="meta">${escapeHtml(error.message)}</div>
+      </div>
+    `;
+
+  }
+}
+
+
+/* 訂單 */
+
+async function loadOrders(){
+
+  const box = document.getElementById("orderList");
+
+  try{
+
+    const orders = await supabaseGet(
+      "orders",
+      "?select=*&order=created_at.desc"
+    );
+
+    if(!orders.length){
+      box.innerHTML = '<div class="meta">目前沒有訂單</div>';
+      return;
+    }
+
+    box.innerHTML = orders.map(o=>`
+
+      <div class="card">
+
+        <div class="card-title">
+          ${escapeHtml(o.order_no || o.id || "訂單")}
+        </div>
+
+        <div class="meta">
+          姓名：${escapeHtml(o.name || "-")}<br>
+          電話：${escapeHtml(o.phone || "-")}<br>
+          IG：${escapeHtml(o.instagram || "-")}<br>
+          狀態：${escapeHtml(o.status || "pending")}<br>
+          建立時間：${o.created_at ? new Date(o.created_at).toLocaleString("zh-TW") : "-"}
+        </div>
+
+      </div>
+
+    `).join("");
+
+  }catch(error){
+
+    box.innerHTML = `
+      <div class="card">
+        <div class="card-title">訂單讀取失敗</div>
+        <div class="meta">${escapeHtml(error.message)}</div>
+      </div>
+    `;
+
+  }
+}
+
+
+/* 新增商品 */
+
+document.getElementById("addProductBtn").addEventListener("click",async()=>{
+
+  const message = document.getElementById("addMessage");
+  message.style.display = "block";
+  message.textContent = "新增中……";
+
+  const name = document.getElementById("pName").value.trim();
+  const price = Number(document.getElementById("pPrice").value || 0);
+  const stock = Number(document.getElementById("pStock").value || 0);
+  const category = document.getElementById("pCategory").value.trim();
+  const brand = document.getElementById("pBrand").value.trim();
+  const status = document.getElementById("pStatus").value;
+  const arrival = document.getElementById("pArrival").value.trim();
+  const image = document.getElementById("pImage").value.trim();
+  const description = document.getElementById("pDescription").value.trim();
+
+  if(!name){
+    message.textContent = "請輸入商品名稱";
+    return;
+  }
+
+  try{
+
+    const response = await fetch(
+      API + "/products",
+      {
+        method:"POST",
+        headers:{
+          "apikey":SUPABASE_KEY,
+          "Authorization":"Bearer " + SUPABASE_KEY,
+          "Content-Type":"application/json",
+          "Prefer":"return=representation"
+        },
+        body:JSON.stringify({
+          name:name,
+          price:price,
+          stock:stock,
+          category_id:null,
+          main_cat:category,
+          brand:brand,
+          status:status,
+          arrival_time:arrival,
+          description:description,
+          images:image ? [image] : [],
+          published:true,
+          sort_order:0
+        })
+      }
+    );
+
+    const text = await response.text();
+
+    if(!response.ok){
+      throw new Error(text || "新增商品失敗");
+    }
+
+    message.textContent = "商品新增成功";
+
+    document.getElementById("pName").value="";
+    document.getElementById("pPrice").value="";
+    document.getElementById("pStock").value="0";
+    document.getElementById("pCategory").value="";
+    document.getElementById("pBrand").value="";
+    document.getElementById("pArrival").value="";
+    document.getElementById("pImage").value="";
+    document.getElementById("pDescription").value="";
+
+    loadProducts();
+
+  }catch(error){
+
+    message.textContent = "新增失敗：" + error.message;
+
+  }
+
+});
+
+
+document.getElementById("clearBtn").addEventListener("click",()=>{
+
+  document.getElementById("pName").value="";
+  document.getElementById("pPrice").value="";
+  document.getElementById("pStock").value="0";
+  document.getElementById("pCategory").value="";
+  document.getElementById("pBrand").value="";
+  document.getElementById("pArrival").value="";
+  document.getElementById("pImage").value="";
+  document.getElementById("pDescription").value="";
+});
+
+
+function escapeHtml(value){
+
+  return String(value ?? "")
+    .replaceAll("&","&amp;")
+    .replaceAll("<","&lt;")
+    .replaceAll(">","&gt;")
+    .replaceAll('"',"&quot;")
+    .replaceAll("'","&#039;");
+
+}
+
+
+/* 自動登入 */
+
+if(isLoggedIn()){
+  openApp();
+}
+</script>
+
+</body>
+</html>
