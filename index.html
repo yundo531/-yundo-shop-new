@@ -1,24 +1,762 @@
--yundo-shop-new
-Public
-V Pin
-Watch o
-Fork
-About
-紜朵｜正版授權•海外連線・批發零售
-yundo-shop-new-yundo2.vercel.app
-Readme
-/ Activity
-O stars
-• 0 watching 8 0 forks
-main
-Code
-yundo531 now
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>紜朵｜正版授權・海外連線・批發零售</title>
+<meta name="description" content="紜朵｜正版授權、Sanrio、海外連線、各國可愛小物與批發零售貨源">
+<style>
+:root{
+--bg:#f8f4ee;--card:#fffdf9;--text:#51463f;--sub:#8b7d73;
+--line:#e8ddd2;--brown:#68584c;--soft:#eee5dc;--white:#fff;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);
+font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC","PingFang TC",sans-serif}
+a{text-decoration:none;color:inherit}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.container{width:min(1180px,calc(100% - 32px));margin:auto}
 
-README.txt
-now
-index.html
-now
-schema.sql
-now
-yundo-clean.zip
-9 minutes
+/* top */
+.top{background:var(--brown);color:#fff;text-align:center;padding:8px;font-size:11px;letter-spacing:.12em}
+header{position:sticky;top:0;z-index:50;background:#f8f4eef2;
+backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.nav{height:72px;display:flex;align-items:center;gap:32px}
+.logo{font-size:24px;font-weight:800;letter-spacing:.2em}
+.links{display:flex;gap:25px;font-size:13px;color:#6f6259}
+.links a:hover{color:#000}
+.icons{margin-left:auto;display:flex;gap:4px}
+.icon{border:0;background:transparent;width:40px;height:40px;border-radius:50%}
+.icon:hover{background:var(--soft)}
+.cartNum{font-size:9px;background:var(--brown);color:#fff;border-radius:20px;padding:2px 6px;margin-left:-12px;margin-top:-20px}
+
+/* hero */
+.hero{padding:28px 0}
+.heroBox{min-height:520px;border-radius:28px;overflow:hidden;position:relative;
+background:linear-gradient(120deg,#eee3d8,#faf8f4 58%,#e8ddd2);
+display:flex;align-items:flex-end}
+.heroCircle{position:absolute;width:470px;height:470px;border-radius:50%;
+right:-65px;top:-80px;background:#fff8;box-shadow:0 30px 90px #6b55401c}
+.heroCircle:after{content:"♡";position:absolute;inset:0;display:grid;place-items:center;
+font-size:190px;color:#8973651c}
+.heroText{position:relative;z-index:2;padding:55px;max-width:700px}
+.eyebrow{font-size:10px;letter-spacing:.22em;color:#89766a;margin-bottom:15px}
+.hero h1{font-size:clamp(42px,6vw,76px);line-height:1.04;letter-spacing:-.055em;margin:0 0 22px}
+.hero p{color:#756960;line-height:1.9;max-width:570px;font-size:14px}
+.btn{border:1px solid var(--brown);background:var(--brown);color:#fff;
+border-radius:99px;padding:12px 23px;font-size:13px;display:inline-flex;align-items:center;justify-content:center}
+.btn.light{background:#fff;color:var(--brown);border-color:var(--line)}
+
+/* features */
+.features{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);
+margin-bottom:70px}
+.feature{padding:22px;background:var(--card);border-right:1px solid var(--line)}
+.feature:last-child{border:0}
+.feature b{font-size:13px;display:block;margin-bottom:6px}
+.feature span{font-size:11px;color:var(--sub);line-height:1.6}
+
+/* sections */
+.head{display:flex;justify-content:space-between;align-items:end;margin-bottom:20px}
+.head h2{font-size:26px;margin:0}
+.head p{font-size:12px;color:var(--sub);margin:6px 0 0}
+.more{text-decoration:underline;text-underline-offset:5px;font-size:12px}
+
+/* categories */
+.categories{display:flex;gap:9px;overflow:auto;margin-bottom:30px;padding-bottom:5px}
+.category{white-space:nowrap;border:1px solid var(--line);background:var(--card);
+border-radius:99px;padding:10px 17px;font-size:12px;color:var(--text)}
+.category.active{background:var(--brown);color:#fff;border-color:var(--brown)}
+
+/* products */
+.toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;
+font-size:11px;color:var(--sub)}
+.toolbar select{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:8px 12px;color:var(--text)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.product{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;position:relative;transition:.2s}
+.product:hover{transform:translateY(-3px);box-shadow:0 15px 35px #5f4c3d14}
+.photo{aspect-ratio:1/1;background:#eee7df;position:relative;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover;display:block;transition:.3s}
+.product:hover img{transform:scale(1.03)}
+.tag{position:absolute;left:10px;top:10px;background:#fffdf9e8;
+border:1px solid var(--line);border-radius:99px;padding:5px 8px;font-size:9px;z-index:2}
+.heart{position:absolute;right:9px;top:9px;width:35px;height:35px;border:0;
+border-radius:50%;background:#fffdf9e8;z-index:3}
+.productBody{padding:14px}
+.brand{font-size:9px;color:#a08d80;letter-spacing:.1em;margin-bottom:6px}
+.productName{font-size:13px;line-height:1.55;min-height:40px}
+.productBottom{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.price{font-size:16px;font-weight:800}
+.stock{font-size:9px;color:#9b897b}
+
+/* detail */
+.detail{padding:35px 0 80px}
+.back{font-size:12px;color:var(--sub);display:inline-block;margin-bottom:22px}
+.detailGrid{display:grid;grid-template-columns:1.08fr .92fr;gap:50px}
+.mainPhoto{aspect-ratio:1/1;background:#eee7df;border-radius:24px;overflow:hidden}
+.mainPhoto img{width:100%;height:100%;object-fit:cover}
+.detailInfo{padding-top:12px}
+.detailBrand{font-size:10px;letter-spacing:.12em;color:#9a8779}
+.detailInfo h1{font-size:31px;line-height:1.3;margin:10px 0 15px}
+.detailPrice{font-size:28px;font-weight:800}
+.rule{height:1px;background:var(--line);margin:22px 0}
+.row{display:flex;justify-content:space-between;padding:9px 0;font-size:12px}
+.row span:last-child{color:var(--sub)}
+.desc{font-size:13px;color:#766960;line-height:1.9;white-space:pre-wrap}
+.qty{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);
+border-radius:12px;padding:4px;margin:20px 0}
+.qty button{width:40px;height:38px;border:0;background:transparent;font-size:20px}
+.buy{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.buy button{width:100%}
+.note{background:#f2ebe3;border-radius:13px;padding:15px;font-size:11px;line-height:1.8;margin-top:20px}
+
+/* pages */
+.page{padding:50px 0 90px}
+.page h1{font-size:38px;margin:0 0 25px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.info{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:25px}
+.info h3{font-size:15px;margin:0 0 10px}
+.info p{font-size:12px;color:var(--sub);line-height:1.8;margin:0}
+
+/* drawer */
+.drawer{position:fixed;inset:0;background:#0005;z-index:100;display:none}
+.drawer.on{display:block}
+.drawerPanel{margin-left:auto;width:min(500px,100%);height:100%;background:var(--card);
+padding:24px;overflow:auto}
+.drawerHead{display:flex;justify-content:space-between;align-items:center}
+.drawerHead h2{margin:0}
+.close{border:0;background:none;font-size:27px}
+.cartItem{display:grid;grid-template-columns:70px 1fr auto;gap:12px;
+padding:16px 0;border-bottom:1px solid var(--line)}
+.cartPhoto{width:70px;height:70px;border-radius:11px;background:#eee7df;overflow:hidden}
+.cartPhoto img{width:100%;height:100%;object-fit:cover}
+.cartName{font-size:12px;line-height:1.5}
+.cartPrice{font-size:12px;font-weight:700;margin-top:5px}
+.mini{display:flex;align-items:center;gap:7px;margin-top:8px}
+.mini button{width:25px;height:25px;border:1px solid var(--line);background:#fff;border-radius:6px}
+.total{display:flex;justify-content:space-between;font-weight:800;padding:20px 0}
+.primary{width:100%;border:0;border-radius:12px;background:var(--brown);color:#fff;padding:13px;font-weight:700}
+
+/* form */
+.field{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;
+background:#fffdf9;color:var(--text);margin:6px 0 12px}
+.formGrid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.notice{background:#f2ebe3;padding:14px;border-radius:12px;font-size:12px;line-height:1.8;margin:15px 0}
+
+/* search */
+.search{position:fixed;inset:0;background:#f8f4eefb;z-index:90;display:none}
+.search.on{display:block}
+.searchBox{padding-top:100px}
+.searchInput{width:100%;font-size:30px;border:0;border-bottom:1px solid var(--brown);
+background:none;outline:0;padding:15px 0}
+.searchGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-top:25px}
+
+/* footer */
+footer{border-top:1px solid var(--line);margin-top:70px;padding:45px 0;color:#8b7c72;font-size:11px;line-height:2}
+.footerGrid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px}
+.footerTitle{font-size:15px;color:var(--text);font-weight:800;margin-bottom:8px}
+
+/* mobile */
+.mobileNav{display:none}
+
+@media(max-width:900px){
+.links{display:none}
+.features{grid-template-columns:1fr 1fr}
+.feature:nth-child(2){border-right:0}
+.feature:nth-child(-n+2){border-bottom:1px solid var(--line)}
+.grid{grid-template-columns:repeat(2,1fr)}
+.detailGrid{grid-template-columns:1fr}
+.cards{grid-template-columns:1fr}
+.searchGrid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:560px){
+.container{width:calc(100% - 24px)}
+.nav{height:62px}
+.logo{font-size:21px}
+.hero{padding-top:14px}
+.heroBox{min-height:510px;border-radius:20px}
+.heroText{padding:27px}
+.hero h1{font-size:43px}
+.heroCircle{width:300px;height:300px;right:-80px;top:-35px}
+.features{margin-bottom:45px}
+.feature{padding:17px 13px}
+.grid{gap:10px}
+.productBody{padding:11px}
+.productName{font-size:12px}
+.price{font-size:15px}
+.detailInfo h1{font-size:26px}
+.formGrid{grid-template-columns:1fr}
+.footerGrid{grid-template-columns:1fr}
+.mobileNav{position:fixed;display:flex;bottom:0;left:0;right:0;height:62px;
+background:#fffdf9f5;backdrop-filter:blur(15px);border-top:1px solid var(--line);
+z-index:80;justify-content:space-around}
+.mobileNav a{font-size:10px;display:flex;flex-direction:column;align-items:center;
+justify-content:center;gap:4px;color:#76685f}
+}
+</style>
+</head>
+
+<body>
+
+<div class="top">正版授權 ・ 海外連線 ・ 批發零售</div>
+
+<header>
+<div class="container nav">
+<a href="#/" class="logo">紜朵</a>
+
+<nav class="links">
+<a href="#/">首頁</a>
+<a href="#shop">全部商品</a>
+<a href="#/category/Sanrio">Sanrio</a>
+<a href="#/category/生活雜貨">生活雜貨</a>
+<a href="#/category/海外連線">海外連線</a>
+<a href="#/info">購物須知</a>
+</nav>
+
+<div class="icons">
+<button class="icon" onclick="openSearch()">⌕</button>
+<button class="icon" onclick="location.hash='#/orders'">♧</button>
+<button class="icon" onclick="openCart()">♡</button>
+<span class="cartNum" id="cartNum">0</span>
+</div>
+</div>
+</header>
+
+<main id="app"></main>
+
+<div class="drawer" id="drawer" onclick="if(event.target===this)closeCart()">
+<div class="drawerPanel">
+<div class="drawerHead">
+<h2>購物袋</h2>
+<button class="close" onclick="closeCart()">×</button>
+</div>
+<div id="cartList"></div>
+<div class="total">
+<span>合計</span>
+<span id="cartTotal">$0</span>
+</div>
+<button class="primary" onclick="goCheckout()">前往結帳</button>
+</div>
+</div>
+
+<div class="search" id="search">
+<div class="container searchBox">
+<div style="display:flex;justify-content:space-between;align-items:center">
+<span style="font-size:12px;color:var(--sub)">搜尋紜朵選物</span>
+<button class="close" onclick="closeSearch()">×</button>
+</div>
+<input id="searchInput" class="searchInput" placeholder="輸入商品名稱、角色或品牌" oninput="doSearch()">
+<div id="searchGrid" class="searchGrid"></div>
+</div>
+</div>
+
+<footer>
+<div class="container footerGrid">
+<div>
+<div class="footerTitle">紜朵</div>
+正版授權・Sanrio・海外連線・各國可愛小物<br>
+生活雜貨｜批發零售貨源
+</div>
+<div>
+<div class="footerTitle">購物</div>
+<a href="#/">全部商品</a><br>
+<a href="#/orders">查詢訂單</a><br>
+<a href="#/info">購物須知</a>
+</div>
+<div>
+<div class="footerTitle">聯絡</div>
+大量採購／批發需求<br>
+請直接私訊紜朵詢價
+</div>
+</div>
+</footer>
+
+<nav class="mobileNav">
+<a href="#/">⌂<span>首頁</span></a>
+<a href="#shop">⌕<span>商品</span></a>
+<a href="#/orders">♧<span>訂單</span></a>
+<a href="javascript:openCart()">♡<span>購物袋</span></a>
+</nav>
+
+<script>
+const SUPA="https://fefaljdgngnofvtohwkj.supabase.co";
+const KEY="sb_publishable_sZw9gVUlGRXN5Iz3PD5uBg_qDgubHQ5";
+
+let products=[];
+let cart=JSON.parse(localStorage.getItem("yundo_cart")||"[]");
+let wish=JSON.parse(localStorage.getItem("yundo_wish")||"[]");
+let activeCat="全部";
+let sortMode="new";
+
+const esc=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[m]));
+const money=n=>"$"+Number(n||0).toLocaleString("zh-TW");
+
+function imageOf(p){
+return Array.isArray(p?.images)&&p.images[0]?p.images[0]:"";
+}
+
+async function loadProducts(){
+try{
+const r=await fetch(SUPA+"/rest/v1/products?select=*&published=eq.true&order=sort_order.asc,created_at.desc",
+{headers:{apikey:KEY,Authorization:"Bearer "+KEY}});
+products=await r.json();
+if(!Array.isArray(products))products=[];
+}catch(e){products=[]}
+render();
+}
+
+function cats(){
+return ["全部",...new Set(products.map(p=>p.main_cat||p.subcategory||p.category).filter(Boolean))];
+}
+
+function filtered(){
+let a=products.filter(p=>{
+let c=p.main_cat||p.subcategory||p.category;
+return activeCat==="全部"||c===activeCat;
+});
+if(sortMode==="low")a.sort((a,b)=>(a.price||0)-(b.price||0));
+if(sortMode==="high")a.sort((a,b)=>(b.price||0)-(a.price||0));
+return a;
+}
+
+function card(p){
+let liked=wish.includes(p.id);
+let image=imageOf(p);
+return `
+<article class="product">
+<a href="#/p/${p.id}">
+<div class="photo">
+${image?`<img src="${esc(image)}" loading="lazy" alt="${esc(p.name)}">`:``}
+<span class="tag">${esc(p.status||"現貨")}</span>
+</div>
+</a>
+<button class="heart" onclick="toggleWish(event,'${p.id}')">${liked?"♥":"♡"}</button>
+<a href="#/p/${p.id}">
+<div class="productBody">
+<div class="brand">${esc(p.brand||"YUNDO")}</div>
+<div class="productName">${esc(p.name)}</div>
+<div class="productBottom">
+<span class="price">${money(p.price)}</span>
+<span class="stock">${p.stock==null?"":p.stock>0?"有庫存":"售罄"}</span>
+</div>
+</div>
+</a>
+</article>`;
+}
+
+function home(){
+let list=filtered();
+document.getElementById("app").innerHTML=`
+<section class="hero container">
+<div class="heroBox">
+<div class="heroCircle"></div>
+<div class="heroText">
+<div class="eyebrow">YUNDO SELECT · 2026</div>
+<h1>喜歡的可愛，<br>慢慢選進日常。</h1>
+<p>正版授權、Sanrio、海外連線與各國生活小物。紜朵把自己喜歡的東西挑進來，也提供零售與批發貨源。</p>
+<a class="btn" href="#shop">開始逛逛　→</a>
+</div>
+</div>
+</section>
+
+<section class="container">
+<div class="features">
+<div class="feature"><b>正版授權</b><span>Sanrio・角色・聯名選物</span></div>
+<div class="feature"><b>海外連線</b><span>日本・美國・泰國等地好物</span></div>
+<div class="feature"><b>現貨／預購</b><span>商品頁直接標示供應狀態</span></div>
+<div class="feature"><b>批發零售</b><span>大量採購可私訊詢價</span></div>
+</div>
+</section>
+
+<section class="container" id="shop">
+<div class="head">
+<div>
+<h2>紜朵選物</h2>
+<p>把最近喜歡的都放在這裡</p>
+</div>
+<a class="more" href="#/">查看全部</a>
+</div>
+
+<div class="categories">
+${cats().map(c=>`
+<button class="category ${activeCat===c?"active":""}" onclick="setCat('${esc(c)}')">
+${esc(c)}
+</button>`).join("")}
+</div>
+
+<div class="toolbar">
+<span>${list.length} 件商品</span>
+<select onchange="setSort(this.value)">
+<option value="new" ${sortMode==="new"?"selected":""}>最新上架</option>
+<option value="low" ${sortMode==="low"?"selected":""}>價格低至高</option>
+<option value="high" ${sortMode==="high"?"selected":""}>價格高至低</option>
+</select>
+</div>
+
+<div class="grid">
+${list.length?list.map(card).join(""):`<div style="grid-column:1/-1;text-align:center;padding:70px;color:var(--sub)">目前沒有商品</div>`}
+</div>
+</section>`;
+}
+
+function detail(id){
+let p=products.find(x=>String(x.id)===String(id));
+if(!p){
+document.getElementById("app").innerHTML=`<div class="container page"><h1>找不到商品</h1><a class="btn" href="#/">回首頁</a></div>`;
+return;
+}
+
+let image=imageOf(p);
+window.detailQty=1;
+
+document.getElementById("app").innerHTML=`
+<section class="container detail">
+<a class="back" href="#/">← 回到選物</a>
+<div class="detailGrid">
+
+<div class="mainPhoto">
+${image?`<img src="${esc(image)}" alt="${esc(p.name)}">`:``}
+</div>
+
+<div class="detailInfo">
+<div class="detailBrand">${esc(p.brand||"YUNDO")}　/　${esc(p.character||"")}</div>
+<h1>${esc(p.name)}</h1>
+<div class="detailPrice">${money(p.price)}</div>
+
+<div class="rule"></div>
+
+<div class="row"><span>供應狀態</span><span>${esc(p.status||"現貨")}</span></div>
+<div class="row"><span>到貨時間</span><span>${esc(p.arrival_time||"依商品頁標示")}</span></div>
+<div class="row"><span>庫存</span><span>${p.stock==null?"下單時確認":p.stock>0?"有庫存":"售罄"}</span></div>
+
+<div class="rule"></div>
+
+<div class="desc">${esc(p.description||"正版授權／海外連線選物。")}</div>
+
+<div class="qty">
+<button onclick="changeDetailQty(-1)">−</button>
+<strong id="detailQty">1</strong>
+<button onclick="changeDetailQty(1)">＋</button>
+</div>
+
+<div class="buy">
+<button class="btn light" onclick="addToCart('${p.id}',window.detailQty)">加入購物袋</button>
+<button class="btn" onclick="addToCart('${p.id}',window.detailQty);location.hash='#/checkout'">立即購買</button>
+</div>
+
+<div class="note">
+現貨約 1–2 週｜預購約 4–8 週。<br>
+大量採購／批發需求請直接私訊紜朵詢問專屬價格。
+</div>
+</div>
+</div>
+</section>`;
+}
+
+function changeDetailQty(n){
+window.detailQty=Math.max(1,window.detailQty+n);
+document.getElementById("detailQty").textContent=window.detailQty;
+}
+
+function addToCart(id,qty=1){
+let x=cart.find(x=>String(x.id)===String(id));
+if(x)x.qty+=qty;
+else cart.push({id,qty});
+saveCart();
+openCart();
+}
+
+function saveCart(){
+localStorage.setItem("yundo_cart",JSON.stringify(cart));
+updateCartNum();
+}
+
+function updateCartNum(){
+document.getElementById("cartNum").textContent=cart.reduce((a,x)=>a+x.qty,0);
+}
+
+function openCart(){
+document.getElementById("drawer").classList.add("on");
+let total=0;
+
+document.getElementById("cartList").innerHTML=cart.map(x=>{
+let p=products.find(p=>String(p.id)===String(x.id));
+if(!p)return "";
+total+=Number(p.price||0)*x.qty;
+let image=imageOf(p);
+
+return `
+<div class="cartItem">
+<div class="cartPhoto">${image?`<img src="${esc(image)}">`:``}</div>
+<div>
+<div class="cartName">${esc(p.name)}</div>
+<div class="cartPrice">${money(p.price*x.qty)}</div>
+<div class="mini">
+<button onclick="changeCart('${p.id}',-1)">−</button>
+<span>${x.qty}</span>
+<button onclick="changeCart('${p.id}',1)">＋</button>
+</div>
+</div>
+<button class="close" style="font-size:18px" onclick="removeCart('${p.id}')">×</button>
+</div>`;
+}).join("")||`<div style="padding:70px 0;text-align:center;color:var(--sub)">購物袋目前是空的。</div>`;
+
+document.getElementById("cartTotal").textContent=money(total);
+}
+
+function closeCart(){
+document.getElementById("drawer").classList.remove("on");
+}
+
+function changeCart(id,n){
+let x=cart.find(x=>String(x.id)===String(id));
+if(!x)return;
+x.qty+=n;
+if(x.qty<=0)cart=cart.filter(x=>String(x.id)!==String(id));
+saveCart();
+openCart();
+}
+
+function removeCart(id){
+cart=cart.filter(x=>String(x.id)!==String(id));
+saveCart();
+openCart();
+}
+
+function goCheckout(){
+if(!cart.length)return;
+closeCart();
+location.hash="#/checkout";
+}
+
+function checkout(){
+document.getElementById("app").innerHTML=`
+<section class="container page" style="max-width:760px">
+<a class="back" href="#/">← 繼續逛</a>
+<h1>結帳</h1>
+
+<div class="notice">
+取貨目前支援 7-ELEVEN／全家。送出訂單後，可使用下單資料查詢訂單狀態。
+</div>
+
+<div class="formGrid">
+<label>姓名<input class="field" id="name"></label>
+<label>IG／社群名稱<input class="field" id="ig"></label>
+<label>手機<input class="field" id="phone" inputmode="numeric" placeholder="09xxxxxxxx"></label>
+<label>超商<select class="field" id="store"><option>7-ELEVEN</option><option>全家</option></select></label>
+</div>
+
+<label>門市名稱<input class="field" id="store_name"></label>
+<label>門市地址<input class="field" id="store_address"></label>
+<label>備註<input class="field" id="note"></label>
+
+<button class="primary" onclick="submitOrder()">確認送出訂單</button>
+</section>`;
+}
+
+async function submitOrder(){
+const v=id=>document.getElementById(id).value.trim();
+
+let data={
+name:v("name"),
+ig:v("ig"),
+phone:v("phone"),
+store:v("store"),
+store_name:v("store_name"),
+store_address:v("store_address"),
+note:v("note")
+};
+
+if(!data.name||!data.ig||!/^09\d{8}$/.test(data.phone)||
+data.store_name.length<2||data.store_address.length<6){
+alert("請確認資料完整且手機格式正確");
+return;
+}
+
+try{
+let r=await fetch(SUPA+"/rest/v1/rpc/create_order",{
+method:"POST",
+headers:{
+apikey:KEY,
+Authorization:"Bearer "+KEY,
+"Content-Type":"application/json"
+},
+body:JSON.stringify({
+p_name:data.name,
+p_phone:data.phone,
+p_instagram:data.ig,
+p_store:data.store,
+p_store_name:data.store_name,
+p_store_address:data.store_address,
+p_note:data.note,
+p_items:cart.map(x=>({product_id:x.id,quantity:x.qty}))
+})
+});
+
+if(!r.ok)throw new Error(await r.text());
+
+cart=[];
+saveCart();
+
+document.getElementById("app").innerHTML=`
+<section class="container page" style="max-width:700px">
+<h1>訂單已送出</h1>
+<div class="notice">
+訂單已送到紜朵。<br>
+請使用下單時的 IG／社群名稱與手機查詢訂單狀態。
+</div>
+<a class="btn" href="#/orders">查詢訂單</a>
+</section>`;
+}catch(e){
+alert("訂單送出失敗："+e.message);
+}
+}
+
+function orders(){
+document.getElementById("app").innerHTML=`
+<section class="container page" style="max-width:700px">
+<h1>查詢訂單</h1>
+<p style="color:var(--sub);font-size:13px">輸入下單時的 IG／社群名稱與手機。</p>
+<input class="field" id="orderIg" placeholder="IG／社群名稱">
+<input class="field" id="orderPhone" placeholder="09xxxxxxxx">
+<button class="primary" onclick="lookup()">查詢我的訂單</button>
+<div id="orderResult"></div>
+</section>`;
+}
+
+async function lookup(){
+let ig=document.getElementById("orderIg").value.trim();
+let phone=document.getElementById("orderPhone").value.trim();
+
+try{
+let r=await fetch(SUPA+"/rest/v1/rpc/yundo_lookup",{
+method:"POST",
+headers:{
+apikey:KEY,
+Authorization:"Bearer "+KEY,
+"Content-Type":"application/json"
+},
+body:JSON.stringify({p_instagram:ig,p_phone:phone})
+});
+let data=await r.json();
+
+document.getElementById("orderResult").innerHTML=`
+<div class="notice" style="margin-top:20px">
+<pre style="white-space:pre-wrap">${esc(JSON.stringify(data,null,2))}</pre>
+</div>`;
+}catch(e){
+document.getElementById("orderResult").innerHTML=
+`<div class="notice">查無訂單或目前無法查詢。</div>`;
+}
+}
+
+function info(){
+document.getElementById("app").innerHTML=`
+<section class="container page">
+<div class="eyebrow">YUNDO GUIDE</div>
+<h1>購物須知</h1>
+
+<div class="cards">
+<div class="info">
+<h3>現貨／預購</h3>
+<p>現貨約 1–2 週；預購約 4–8 週，實際以商品頁標示與到貨通知為準。</p>
+</div>
+
+<div class="info">
+<h3>批發零售</h3>
+<p>紜朵同時提供零售與批發貨源。大量採購、團購或代理需求請直接私訊詢問。</p>
+</div>
+
+<div class="info">
+<h3>取貨</h3>
+<p>目前支援 7-ELEVEN／全家。下單後可使用 IG／社群名稱與手機查詢訂單。</p>
+</div>
+</div>
+</section>`;
+}
+
+function toggleWish(e,id){
+e.preventDefault();
+e.stopPropagation();
+
+wish=wish.includes(id)
+?wish.filter(x=>x!==id)
+:[...wish,id];
+
+localStorage.setItem("yundo_wish",JSON.stringify(wish));
+render();
+}
+
+function setCat(c){
+activeCat=c;
+render();
+document.getElementById("shop")?.scrollIntoView({behavior:"smooth"});
+}
+
+function setSort(s){
+sortMode=s;
+render();
+}
+
+function openSearch(){
+document.getElementById("search").classList.add("on");
+document.getElementById("searchInput").focus();
+doSearch();
+}
+
+function closeSearch(){
+document.getElementById("search").classList.remove("on");
+}
+
+function doSearch(){
+let q=document.getElementById("searchInput").value.trim().toLowerCase();
+
+let list=products.filter(p=>{
+return !q||[
+p.name,p.brand,p.character,p.main_cat,p.subcategory
+].join(" ").toLowerCase().includes(q);
+});
+
+document.getElementById("searchGrid").innerHTML=
+list.length?list.map(card).join("")
+:`<div style="grid-column:1/-1;text-align:center;padding:60px;color:var(--sub)">找不到相符商品</div>`;
+}
+
+function render(){
+let hash=location.hash||"#/";
+
+if(hash.startsWith("#/p/")){
+detail(hash.split("/")[2]);
+return;
+}
+
+if(hash==="#/checkout"){
+checkout();
+return;
+}
+
+if(hash==="#/orders"){
+orders();
+return;
+}
+
+if(hash==="#/info"){
+info();
+return;
+}
+
+if(hash.startsWith("#/category/")){
+activeCat=decodeURIComponent(hash.split("/")[2]);
+}
+
+home();
+}
+
+window.addEventListener("hashchange",render);
+
+saveCart();
+loadProducts();
+</script>
+</body>
+</html>
