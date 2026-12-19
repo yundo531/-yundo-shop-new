@@ -46,7 +46,7 @@ body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSys
 <nav class="mobileNav"><a href="#/">⌂<br>選物</a><a href="javascript:openCart()">♡<br>購物袋</a></nav>
 <script>
 /* LINE 小幫手入口：填入正式連結（例：https://line.me/R/oaMessage/@xxxx/ 或 https://lin.ee/xxxx）。未填時按鈕會提示尚未設定。 */
-const LINE_HELPER_URL='';
+const LINE_HELPER_URL='https://line.me/R/ti/p/@446pwtzb';
 const SUPA='https://fefaljdgngnofvtohwkj.supabase.co',KEY='sb_publishable_sZw9gVUlGRXN5Iz3PD5uBg_qDgubHQ5';let products=[],cart=JSON.parse(localStorage.getItem('yundo_cart')||'[]'),wish=JSON.parse(localStorage.getItem('yundo_wish')||'[]'),activeCat='全部',sortMode='new';
 async function api(path,opt={}){opt.headers={...(opt.headers||{}),apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'};let r=await fetch(SUPA+'/rest/v1/'+path,opt);if(!r.ok)throw Error(await r.text());return r.status===204?null:r.json()}
 const PCOLS_FULL='id,name,brand,character,price,status,arrival_time,stock,description,images,og_image,main_cat,category,subcategory,published,sort_order,created_at';
