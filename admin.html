@@ -1,175 +1,38 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>紜朵｜後台</title><style>
-:root{--bg:#f7f2eb;--card:#fffdf9;--ink:#493c34;--sub:#8a7a6e;--line:#e8ddd1;--brand:#8b6a50;--ok:#5d8a6a;--warn:#a47b45;--bad:#a95f59}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px -apple-system,BlinkMacSystemFont,"PingFang TC",sans-serif}.wrap{max-width:1200px;margin:auto;padding:20px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.brand{font-size:22px;font-weight:700}.muted{color:var(--sub)}button,input,select,textarea{font:inherit}button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 12px;color:var(--ink);cursor:pointer}button.primary{background:var(--brand);color:#fff;border-color:var(--brand)}button.danger{color:#fff;background:var(--bad);border-color:var(--bad)}button:disabled{opacity:.5}.login,.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}.login{max-width:420px;margin:12vh auto}.login h1{margin-top:0}.field{display:grid;gap:6px;margin:10px 0}.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;background:#fff}.tabs{display:flex;gap:8px;overflow:auto;margin-bottom:14px}.tabs button.active{background:var(--brand);color:#fff}.grid{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}.list{display:grid;gap:8px;max-height:70vh;overflow:auto}.row{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;text-align:left}.row.sel{border-color:var(--brand);box-shadow:0 0 0 1px var(--brand)}.row strong{display:block}.pill{display:inline-block;border-radius:999px;padding:3px 8px;background:#eee6dc;margin:2px 4px 0 0;font-size:12px}.pill.ok{background:#e3f0e7;color:#467052}.pill.warn{background:#f4ead8;color:#8a642e}.pill.bad{background:#f4e0de;color:#8c4d48}.detail{min-height:400px}.kv{display:grid;grid-template-columns:120px 1fr;gap:7px;padding:7px 0;border-bottom:1px solid #eee}.kv b{color:var(--sub);font-weight:500}.items{display:grid;gap:7px;margin:10px 0}.item{padding:9px;border:1px solid var(--line);border-radius:10px}.messages{display:grid;gap:8px;max-height:55vh;overflow:auto}.msg{padding:9px 11px;border-radius:12px;background:#f1ebe4;max-width:85%}.msg.admin{margin-left:auto;background:#e8dfd4}.msg small{display:block;color:var(--sub);margin-top:4px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.err{color:var(--bad);margin:8px 0}.ok{color:var(--ok);margin:8px 0}.hidden{display:none!important}.two{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}.chk{display:flex;gap:8px;align-items:center;margin:10px 0}.chk input{width:auto}.thumb{width:44px;height:44px;border-radius:8px;object-fit:cover;background:#eee;float:left;margin-right:10px}.okmsg{color:var(--ok);margin:8px 0}@media(max-width:800px){.grid{grid-template-columns:1fr}.wrap{padding:12px}.detail{min-height:0}}
-</style></head><body><main class="wrap">
-<section id="login" class="login"><h1>紜朵｜後台</h1><p class="muted">營運後台</p><div class="field"><label>Email</label><input id="email" type="email" autocomplete="username"></div><div class="field"><label>密碼</label><input id="password" type="password" autocomplete="current-password"></div><button id="loginBtn" class="primary" style="width:100%">登入後台</button><div id="loginMsg" class="err"></div></section>
-<section id="app" class="hidden"><div class="top"><div><div class="brand">紜朵｜後台</div><div class="muted">商品・訂單・客戶・小幫手・需要我處理</div></div><button id="logout">登出</button></div>
-<div class="tabs"><button data-tab="products" class="active">商品</button><button data-tab="orders">訂單</button><button data-tab="customers">客戶</button><button data-tab="conversations">小幫手</button><button data-tab="handoffs">需要我處理</button></div>
-<div id="content"></div></section></main>
-<script>
-const SUPABASE_URL='https://fefaljdgngnofvtohwkj.supabase.co';const ANON_KEY='sb_publishable_sZw9gVUlGRXN5Iz3PD5uBg_qDgubHQ5';
-const LS={get:k=>localStorage.getItem(k)||'',set:(k,v)=>localStorage.setItem(k,v),del:k=>localStorage.removeItem(k)};
-let token=LS.get('yundo_access_token');let tab='products';
-let state={products:[],orders:[],customers:[],conversations:[],messages:[],handoffs:[],events:[],selected:null,editing:null,notice:'',ok:''};
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>紜朵｜管理後台</title><style>body{margin:0;background:#f6f0e8;color:#4b3d35;font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC",sans-serif}.wrap{max-width:1200px;margin:auto;padding:24px}.card{background:#fff;border:1px solid #eadfd5;border-radius:18px;padding:20px;margin-bottom:14px}input,button{box-sizing:border-box;font:inherit}input{width:100%;border:1px solid #ddd0c5;border-radius:10px;padding:12px;margin:6px 0 12px}.btn{border:0;border-radius:12px;padding:12px 18px;background:#6b5548;color:#fff;cursor:pointer;width:100%}.muted{color:#8b7b70;font-size:13px}.err{margin-top:12px;color:#a13e32;white-space:pre-wrap}.ok{margin-top:12px;color:#4d7357}.hidden{display:none}.brand{font-size:25px;font-weight:800;margin-bottom:4px}</style></head><body><main class="wrap"><div class="card"><div class="brand">紜朵｜管理後台</div><div class="muted">商品・庫存・訂單集中管理</div></div><section id="login" class="card"><h2>管理員登入</h2><label>Email</label><input id="email" type="email" autocomplete="username" autocapitalize="none" placeholder="輸入管理員 Email"><label>密碼</label><input id="password" type="password" autocomplete="current-password" placeholder="輸入密碼"><button class="btn" id="loginBtn" type="button">登入後台</button><div id="msg"></div></section><section id="app" class="card hidden"><h2>登入成功</h2><div class="ok">已成功登入紜朵管理後台。</div><button class="btn" id="logout" style="margin-top:16px">登出</button></section></main><script>
+const SUPABASE_URL='https://fefaljdgngnofvtohwkj.supabase.co';
+const ANON_KEY='sb_publishable_sZw9gVUlGRXN5Iz3PD5uBg_qDgubHQ5';
 const $=id=>document.getElementById(id);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const money=n=>'NT$ '+Number(n||0).toLocaleString();
-const fmt=t=>t?new Date(t).toLocaleString('zh-TW'):'';
-const ST={pending:'待確認',confirmed:'已確認',paid:'已付款',processing:'處理中',shipped:'已出貨',completed:'已完成',cancelled:'已取消',rejected:'已拒絕'};
-
-async function refreshToken(){
-  const rt=LS.get('yundo_refresh_token');if(!rt)return false;
-  try{const r=await fetch(SUPABASE_URL+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{'Content-Type':'application/json',apikey:ANON_KEY},body:JSON.stringify({refresh_token:rt})});
-    if(!r.ok)return false;const d=await r.json();token=d.access_token;LS.set('yundo_access_token',token);if(d.refresh_token)LS.set('yundo_refresh_token',d.refresh_token);return true}catch{return false}
-}
-async function auth(path,opts={},retry=true){
-  const o={...opts,headers:{...(opts.headers||{}),apikey:ANON_KEY,Authorization:'Bearer '+token}};
-  const r=await fetch(SUPABASE_URL+path,o);const t=await r.text();let d;try{d=t?JSON.parse(t):null}catch{d=t}
-  if(r.status===401&&retry&&await refreshToken())return auth(path,opts,false);
-  if(!r.ok)throw new Error((d&&(d.message||d.error_description||d.hint))||t||r.status);
-  return d;
-}
-const api=(path,opts={})=>auth('/rest/v1/'+path,opts);
-const J={'Content-Type':'application/json'};
-// 呼叫 Vercel API（需帶管理員 JWT）；401 時自動換 token 重試一次
-async function vapi(path,body,retry=true){
-  const r=await fetch(path,{method:'POST',headers:{...J,Authorization:'Bearer '+token},body:JSON.stringify(body)});
-  if(r.status===401&&retry&&await refreshToken())return vapi(path,body,false);
-  const t=await r.text();let d;try{d=JSON.parse(t)}catch{d=t}
-  if(!r.ok)throw new Error((d&&d.error)||(typeof d==='string'?d:'')||r.status);
-  return d;
-}
-
-async function login(){const btn=$('loginBtn');btn.disabled=true;$('loginMsg').textContent='';
-  try{let r=await fetch(SUPABASE_URL+'/auth/v1/token?grant_type=password',{method:'POST',headers:{...J,apikey:ANON_KEY},body:JSON.stringify({email:$('email').value.trim(),password:$('password').value})});
-    let d=await r.json();if(!r.ok)throw new Error(d.error_description||d.msg||'登入失敗');
-    token=d.access_token;LS.set('yundo_access_token',token);LS.set('yundo_refresh_token',d.refresh_token||'');await boot()}
-  catch(e){$('loginMsg').textContent=e.message}finally{btn.disabled=false}}
-$('loginBtn').onclick=login;$('password').onkeydown=e=>e.key==='Enter'&&login();
-$('logout').onclick=()=>{LS.del('yundo_access_token');LS.del('yundo_refresh_token');location.reload()};
-document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;state.selected=null;state.editing=null;state.notice='';state.ok='';document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));load()});
-
-async function boot(){
-  if(!token)return;
+function show(text,type='err'){const e=$('msg');e.className=type;e.textContent=text}
+async function login(){
+  const email=$('email').value.trim(); const password=$('password').value;
+  if(!email||!password){show('請輸入 Email 與密碼');return}
+  const btn=$('loginBtn'); btn.disabled=true; btn.textContent='登入中…'; show('');
   try{
-    const me=await auth('/auth/v1/user');if(!me?.id)throw Error('登入狀態失效');
-    const adm=await api('admin_users?select=user_id&user_id=eq.'+me.id);
-    if(!adm.length)throw Error('這個帳號不是管理員（admin_users 沒有此使用者）');
-    $('login').classList.add('hidden');$('app').classList.remove('hidden');await load();
-  }catch(e){LS.del('yundo_access_token');LS.del('yundo_refresh_token');token='';$('login').classList.remove('hidden');$('app').classList.add('hidden');$('loginMsg').textContent=e.message}
+    const r=await fetch(SUPABASE_URL+'/auth/v1/token?grant_type=password',{method:'POST',headers:{'Content-Type':'application/json','apikey':ANON_KEY},body:JSON.stringify({email,password})});
+    const data=await r.json();
+    if(!r.ok){throw new Error(data.error_description||data.msg||data.message||'登入失敗')}
+    localStorage.setItem('yundo_access_token',data.access_token||'');
+    localStorage.setItem('yundo_refresh_token',data.refresh_token||'');
+    $('login').classList.add('hidden'); $('app').classList.remove('hidden');
+  }catch(e){show('登入失敗：'+e.message)}finally{btn.disabled=false;btn.textContent='登入後台'}
 }
-async function load(){
+$('loginBtn').addEventListener('click',login);
+$('password').addEventListener('keydown',e=>{if(e.key==='Enter')login()});
+$('email').addEventListener('keydown',e=>{if(e.key==='Enter')$('password').focus()});
+$('logout').addEventListener('click',()=>{clearTokens();location.reload()});
+function clearTokens(){localStorage.removeItem('yundo_access_token');localStorage.removeItem('yundo_refresh_token')}
+async function checkSession(){
+  const at=localStorage.getItem('yundo_access_token'); if(!at) return;
   try{
-    if(tab==='products')state.products=await api('products?select=*&order=sort_order.asc,created_at.desc&limit=1000');
-    if(tab==='orders'){state.orders=await api('orders?select=*&order=created_at.desc&limit=500');if(state.selected&&!state.orders.find(x=>x.id===state.selected))state.selected=null}
-    if(tab==='customers')state.customers=await api('customers?select=*&order=created_at.desc&limit=500');
-    if(tab==='conversations')state.conversations=await api('conversations?select=*,customers(display_name,line_user_id)&order=last_message_at.desc.nullslast&limit=500');
-    if(tab==='handoffs')state.handoffs=await api('assistant_handoffs?select=*&order=created_at.desc&limit=500');
-  }catch(e){state.notice=e.message}
-  render();
+    let r=await fetch(SUPABASE_URL+'/auth/v1/user',{headers:{apikey:ANON_KEY,Authorization:'Bearer '+at}});
+    if(!r.ok){
+      const rt=localStorage.getItem('yundo_refresh_token'); if(!rt) throw new Error('no refresh');
+      const rr=await fetch(SUPABASE_URL+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{'Content-Type':'application/json',apikey:ANON_KEY},body:JSON.stringify({refresh_token:rt})});
+      if(!rr.ok) throw new Error('refresh failed');
+      const d=await rr.json(); localStorage.setItem('yundo_access_token',d.access_token||''); localStorage.setItem('yundo_refresh_token',d.refresh_token||rt);
+    }
+    $('login').classList.add('hidden'); $('app').classList.remove('hidden');
+  }catch(e){clearTokens(); show('登入已過期，請重新登入')}
 }
-function pill(s){const cls=['confirmed','paid','processing','shipped','completed','resolved'].includes(s)?'ok':['pending','open','awaiting_confirmation'].includes(s)?'warn':['cancelled','rejected'].includes(s)?'bad':'';return `<span class="pill ${cls}">${esc(ST[s]||s||'—')}</span>`}
-function render(){
-  const c=$('content');
-  const banner=(state.notice?`<div class="card err" id="notice">${esc(state.notice)}</div>`:'')+(state.ok?`<div class="okmsg" id="okmsg">${esc(state.ok)}</div>`:'');
-  const fn={products:renderProducts,orders:renderOrders,customers:renderCustomers,conversations:renderConversations,handoffs:renderHandoffs}[tab];
-  fn(c);c.insertAdjacentHTML('afterbegin',banner);
-}
-function flash(ok,err){state.ok=ok||'';state.notice=err||''}
-
-/* ───────── 商品 ───────── */
-const imgOf=p=>Array.isArray(p.images)&&p.images[0]?p.images[0]:'';
-function renderProducts(c){
-  const e=state.editing;
-  const rows=state.products.map(p=>`<button class="row ${e&&e.id===p.id?'sel':''}" data-pid="${esc(p.id)}" onclick="editProduct('${esc(p.id)}')">${imgOf(p)?`<img class="thumb" src="${esc(imgOf(p))}" alt="">`:''}<strong>${esc(p.name)}</strong><span>${money(p.price)}　庫存 ${p.stock==null?'不追蹤':esc(p.stock)}${p.reserved_stock?`（保留 ${esc(p.reserved_stock)}）`:''}</span><span><span class="pill ${p.published?'ok':'warn'}">${p.published?'已上架':'未上架'}</span><span class="pill">${esc(p.status||'現貨')}</span></span></button>`).join('');
-  c.innerHTML=`<div class="grid"><div class="card"><div class="top"><b>商品 ${state.products.length}</b><span><button onclick="newProduct()" class="primary" id="newProductBtn">＋ 新增商品</button> <button onclick="load()">重新整理</button></span></div><div class="list">${rows||'<div class="muted">目前沒有商品</div>'}</div></div><div class="card detail">${e?productForm(e):'<div class="muted">選擇商品編輯，或按「新增商品」</div>'}</div></div>`;
-}
-function productForm(p){
-  const v=(k,d='')=>esc(p[k]??d);
-  return `<h2 style="margin-top:0">${p.id?'編輯商品':'新增商品'}</h2>
-  <div class="field"><label>商品名稱</label><input id="pf_name" value="${v('name')}"></div>
-  <div class="two"><div class="field"><label>價格 (NT$)</label><input id="pf_price" type="number" min="0" value="${v('price',0)}"></div>
-  <div class="field"><label>庫存（留空 = 不追蹤）</label><input id="pf_stock" type="number" min="0" value="${v('stock')}"></div></div>
-  <div class="two"><div class="field"><label>品牌</label><input id="pf_brand" value="${v('brand')}"></div>
-  <div class="field"><label>角色</label><input id="pf_character" value="${v('character')}"></div></div>
-  <div class="two"><div class="field"><label>分類</label><input id="pf_main_cat" value="${v('main_cat')}"></div>
-  <div class="field"><label>供應狀態</label><select id="pf_status">${['現貨','預購'].map(x=>`<option ${((p.status||'現貨')===x)?'selected':''}>${x}</option>`).join('')}</select></div></div>
-  <div class="two"><div class="field"><label>到貨時間</label><input id="pf_arrival_time" value="${v('arrival_time')}"></div>
-  <div class="field"><label>排序（小的在前）</label><input id="pf_sort_order" type="number" value="${v('sort_order',0)}"></div></div>
-  <div class="field"><label>圖片網址（一行一張，第一張為主圖）</label><textarea id="pf_images" rows="3">${esc((Array.isArray(p.images)?p.images:[]).join('\n'))}</textarea></div>
-  <div class="field"><label>商品說明</label><textarea id="pf_description" rows="5">${v('description')}</textarea></div>
-  <label class="chk"><input type="checkbox" id="pf_published" ${p.published?'checked':''}> 上架（客人看得到）</label>
-  <div class="actions"><button class="primary" id="saveProductBtn" onclick="saveProduct()">儲存</button>${p.id?`<button class="danger" onclick="deleteProduct()">刪除</button>`:''}<button onclick="state.editing=null;render()">取消</button></div>`;
-}
-function newProduct(){state.editing={name:'',price:0,published:false,status:'現貨'};state.notice='';state.ok='';render()}
-function editProduct(id){state.editing={...state.products.find(p=>String(p.id)===String(id))};state.notice='';state.ok='';render()}
-async function saveProduct(){
-  const g=id=>$(id).value.trim();
-  const name=g('pf_name');if(!name){flash('','請填寫商品名稱');return render()}
-  const price=Number(g('pf_price'));if(!Number.isFinite(price)||price<0){flash('','價格不正確');return render()}
-  const stockRaw=g('pf_stock');const stock=stockRaw===''?null:Number(stockRaw);
-  if(stock!==null&&(!Number.isInteger(stock)||stock<0)){flash('','庫存必須是 0 以上的整數');return render()}
-  const body={name,price:Math.round(price),stock,brand:g('pf_brand')||null,character:g('pf_character')||null,main_cat:g('pf_main_cat')||null,status:$('pf_status').value,arrival_time:g('pf_arrival_time')||null,sort_order:parseInt(g('pf_sort_order')||'0',10)||0,
-    images:$('pf_images').value.split('\n').map(x=>x.trim()).filter(Boolean),description:$('pf_description').value.trim()||null,published:$('pf_published').checked};
-  if(body.published&&!state.editing.published)body.published_at=new Date().toISOString();
-  try{
-    if(state.editing.id)await api('products?id=eq.'+encodeURIComponent(state.editing.id),{method:'PATCH',headers:{...J,Prefer:'return=minimal'},body:JSON.stringify(body)});
-    else await api('products',{method:'POST',headers:{...J,Prefer:'return=minimal'},body:JSON.stringify(body)});
-    state.editing=null;flash('已儲存');await load();
-  }catch(e){flash('',e.message);render()}
-}
-async function deleteProduct(){
-  if(!confirm('確定刪除這個商品？舊訂單內容不受影響，但此動作無法復原。建議改成「未上架」。'))return;
-  try{await api('products?id=eq.'+encodeURIComponent(state.editing.id),{method:'DELETE',headers:{Prefer:'return=minimal'}});state.editing=null;flash('已刪除');await load()}
-  catch(e){flash('',e.message);render()}
-}
-
-/* ───────── 訂單 ───────── */
-const oNo=o=>o.order_no||o.order_number||o.id;
-const oTotal=o=>o.total||o.total_amount||0;
-function renderOrders(c){
-  const rows=state.orders.map(o=>`<button class="row ${state.selected===o.id?'sel':''}" data-oid="${esc(o.id)}" onclick="selectOrder('${esc(o.id)}')"><strong>${esc(oNo(o))}</strong><span>${esc(o.name||o.customer_name||'未命名')}　${esc(o.phone||'')}</span><span>${pill(o.status)}　${money(oTotal(o))}</span><small class="muted">${esc(fmt(o.created_at))}</small></button>`).join('');
-  const o=state.orders.find(x=>x.id===state.selected);
-  c.innerHTML=`<div class="grid"><div class="card"><div class="top"><b>訂單 ${state.orders.length}</b><button onclick="load()">重新整理</button></div><div class="list">${rows||'<div class="muted">目前沒有訂單</div>'}</div></div><div class="card detail" id="orderDetail">${o?orderDetail(o):'<div class="muted">選擇訂單查看完整資料</div>'}</div></div>`;
-}
-async function selectOrder(id){state.selected=id;state.events=[];try{state.events=await api('order_events?select=*&order_id=eq.'+encodeURIComponent(id)+'&order=created_at.asc')}catch{}render()}
-function orderDetail(o){
-  const items=o.items||o.order_items||[];
-  const acts=[['confirmed','確認訂單'],['processing','處理中'],['shipped','已出貨'],['completed','已完成'],['cancelled','取消（釋放庫存）']].map(([s,l])=>`<button class="${s==='confirmed'?'primary':s==='cancelled'?'danger':''}" data-status="${s}" onclick="setStatus('${esc(o.id)}','${s}')">${l}</button>`).join('');
-  return `<h2 style="margin-top:0">${esc(oNo(o))}</h2><div>${pill(o.status)}</div><div class="actions">${acts}</div>
-  <div class="kv"><b>客戶</b><span>${esc(o.name||o.customer_name||'')} ${esc(o.phone||'')}</span></div>
-  <div class="kv"><b>IG／社群</b><span>${esc(o.instagram||'')}</span></div>
-  <div class="kv"><b>取貨</b><span>${esc(o.store||'')} ${esc(o.store_name||'')} ${esc(o.store_address||'')}</span></div>
-  <div class="kv"><b>來源</b><span>${esc(o.source||'')}</span></div>
-  <div class="kv"><b>總額</b><span>${money(oTotal(o))}</span></div>
-  <div class="kv"><b>備註</b><span>${esc(o.note||o.admin_note||'')}</span></div>
-  <div class="kv"><b>下單時間</b><span>${esc(fmt(o.created_at))}</span></div>
-  <h3>商品</h3><div class="items">${items.length?items.map(i=>`<div class="item">${esc(i.name||i.product_name||i.product_id||i.id)} × ${esc(i.qty??i.quantity)}　${money(i.price||i.unit_price)}</div>`).join(''):'<div class="muted">訂單沒有商品項目</div>'}</div>
-  <h3>訂單歷程</h3><div class="items">${state.events.length?state.events.map(e=>`<div class="item">${esc(fmt(e.created_at))}<br>${esc(e.event_type||'status')}　${esc(e.old_status||'')}${e.new_status?' → '+esc(ST[e.new_status]||e.new_status):''}</div>`).join(''):'<div class="muted">無歷程</div>'}</div>`;
-}
-async function setStatus(id,s){
-  if(s==='cancelled'&&!confirm('取消訂單並釋放保留庫存？'))return;
-  if(s==='confirmed'&&!confirm('確認這筆訂單？'))return;
-  try{const r=await vapi('/api/order',{order_id:id,status:s});flash('已更新為「'+(ST[s]||s)+'」'+(r.notified?'，已通知 LINE 客人':''));await load();await selectOrder(id)}
-  catch(e){flash('',e.message);render()}
-}
-
-/* ───────── 客戶 ───────── */
-function renderCustomers(c){c.innerHTML=`<div class="card"><div class="top"><b>客戶 ${state.customers.length}</b><button onclick="load()">重新整理</button></div><div class="list">${state.customers.map(x=>`<div class="row"><strong>${esc(x.display_name||x.name||'未命名')}</strong><span>${esc(x.phone||'')} ${esc(x.instagram||'')}</span><small class="muted">${esc(fmt(x.created_at))}</small></div>`).join('')||'<div class="muted">目前沒有客戶（LINE 客人傳訊後會出現在這裡）</div>'}</div></div>`}
-
-/* ───────── 小幫手對話 ───────── */
-function renderConversations(c){c.innerHTML=`<div class="grid"><div class="card"><div class="top"><b>對話 ${state.conversations.length}</b><button onclick="load()">重新整理</button></div><div class="list">${state.conversations.map(x=>`<button class="row ${state.selected===x.id?'sel':''}" onclick="selectConversation('${esc(x.id)}')"><strong>${esc(x.customers?.display_name||'LINE 客人')}</strong><span>${esc(x.last_message_preview||'')}</span><small>${esc(fmt(x.last_message_at||x.created_at))}　AI ${x.ai_enabled?'開':'關（人工接手）'}</small></button>`).join('')||'<div class="muted">目前沒有對話</div>'}</div></div><div class="card detail" id="convDetail"><div class="muted">選擇對話查看完整訊息</div></div></div>`}
-async function selectConversation(id){
-  state.selected=id;state.messages=[];
-  try{state.messages=await api('messages?select=*&conversation_id=eq.'+encodeURIComponent(id)+'&order=created_at.asc&limit=1000')}catch(e){state.notice=e.message}
-  renderConversations($('content'));const d=$('convDetail');if(!d)return;
-  d.innerHTML=`<h2 style="margin-top:0">對話</h2><div class="messages">${state.messages.map(m=>`<div class="msg ${m.sender_type==='admin'?'admin':''}"><b>${esc(m.sender_type)}</b><br>${esc(m.content)}<small>${esc(fmt(m.created_at))}</small></div>`).join('')}</div><div class="field"><textarea id="reply" rows="3" placeholder="直接傳給客人（LINE）"></textarea></div><div class="actions"><button class="primary" id="sendBtn" onclick="sendMessage('${esc(id)}')">傳送</button><button onclick="resumeAI('${esc(id)}')">恢復 AI</button></div><div id="convMsg"></div>`;
-}
-async function sendMessage(id){const content=$('reply').value.trim();if(!content)return;
-  try{await vapi('/api/message',{conversation_id:id,content});await selectConversation(id)}catch(e){$('convMsg').innerHTML=`<div class="err">${esc(e.message)}</div>`}}
-async function resumeAI(id){try{await vapi('/api/message',{conversation_id:id,action:'resume_ai'});await selectConversation(id)}catch(e){$('convMsg').innerHTML=`<div class="err">${esc(e.message)}</div>`}}
-
-/* ───────── 需要我處理 ───────── */
-function renderHandoffs(c){c.innerHTML=`<div class="card"><div class="top"><b>需要我處理 ${state.handoffs.filter(x=>x.status==='open').length} / ${state.handoffs.length}</b><button onclick="load()">重新整理</button></div><div class="list">${state.handoffs.map(x=>`<div class="row"><strong>${esc(x.reason||'需要人工處理')}</strong><span>${pill(x.status)}　${esc(fmt(x.created_at))}</span>${x.status==='open'?`<span class="actions"><button data-hid="${esc(x.id)}" onclick="resolveHandoff('${esc(x.id)}')">標記已處理</button><button onclick="tab='conversations';state.selected=null;document.querySelector('[data-tab=conversations]').click();setTimeout(()=>selectConversation('${esc(x.conversation_id)}'),400)">前往對話</button></span>`:''}</div>`).join('')||'<div class="muted">目前沒有待處理事項</div>'}</div></div>`}
-async function resolveHandoff(id){try{await api('assistant_handoffs?id=eq.'+encodeURIComponent(id),{method:'PATCH',headers:{...J,Prefer:'return=minimal'},body:JSON.stringify({status:'resolved',resolved_at:new Date().toISOString()})});flash('已標記處理');await load()}catch(e){flash('',e.message);render()}}
-if(token)boot();
+checkSession();
 </script></body></html>
