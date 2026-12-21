@@ -1,0 +1,26 @@
+name: unzip
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/unzip.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -e
+          Z=yundo-v11-ivy-round4-FULL.zip
+          test -f "$Z"
+          unzip -oq "$Z"
+          test "$(git hash-object index.html)" = 56a15b6db410cd0ca41b88b9e165a1d17956fc71
+          test -f api/message.js
+          git rm -q --ignore-unmatch "$Z" BLOCKERS.md DEPLOYMENT_CHECKLIST.md README.txt checkout-rpc.sql message.js
+          git config user.name "${{ github.actor }}"
+          git config user.email "${{ github.actor_id }}+${{ github.actor }}@users.noreply.github.com"
+          git add -A
+          git commit -qm "V11 Ivy Round 4"
+          git push
