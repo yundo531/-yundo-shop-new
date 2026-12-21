@@ -1,0 +1,15 @@
+from t_common import *
+with sync_playwright() as p:
+    br,ctx,pg=new_page(p)
+    calls=[];pg.on('request',lambda r:calls.append((r.method,r.url,r.headers.get('authorization',''))) if 'supabase.co' in r.url else None)
+    pg.goto(BASE+'/index.html');pg.wait_for_selector('.card');pg.click('.card a');pg.wait_for_selector('.detailPrice')
+    pg.click('.buyrow .btn:not(.light)');pg.wait_for_selector('#coForm');pg.fill('#coName','小明');pg.fill('#coIg','ming_x');pg.fill('#coPhone','0987654321');pg.fill('#coStoreName','中山門市');pg.fill('#coStoreAddr','台北市中山區南京東路1號');pg.click('#coBtn');pg.wait_for_selector('#orderNo')
+    pg.goto(BASE+'/index.html#/orders');pg.wait_for_selector('.helperPage')
+    paths=sorted({(m,u.split('supabase.co')[1].split('?')[0]) for m,u,_ in calls if '/auth/' not in u})
+    ok=all((p_.startswith('/rest/v1/products') or p_.startswith('/rest/v1/categories') or p_.startswith('/storage/v1/object/public/product-images/') or p_ in('/rest/v1/rpc/create_order','/rest/v1/rpc/yundo_lookup')) for _,p_ in paths)
+    check('前台只使用 products／categories 讀取與 2 個 RPC（不直接碰 orders／customers 資料表）',ok,paths)
+    api_calls=[a for _,u,a in calls if '/rest/v1/' in u];check('前台每個 API 請求只帶公開 key（Authorization 無或等於公開 key，沒有管理員 token）',len(api_calls)>=4 and all(a in ('','Bearer sb_publishable_sZw9gVUlGRXN5Iz3PD5uBg_qDgubHQ5') for a in api_calls),set(api_calls))
+    adm=ctx.new_page();adm.goto(BASE+'/admin.html');adm.wait_for_selector('#login');check('未登入開後台只看到登入畫面（看不到任何資料）',adm.is_hidden('#app'))
+    check('前台沒有 JS 錯誤',not pg.errs,pg.errs)
+    br.close()
+finish('T5 前台網路請求與權限邊界')
