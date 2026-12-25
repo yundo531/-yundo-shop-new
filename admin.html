@@ -1,237 +1,52 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>紜朵｜管理後台</title>
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>紜朵｜後台管理</title>
 <style>
-:root{--bg:#f6f0e8;--ink:#4b3d35;--muted:#8b7b70;--line:#eadfd5;--accent:#6b5548;--ok:#4d7357;--err:#a13e32;--card:#fff}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC","PingFang TC",sans-serif;-webkit-text-size-adjust:100%}
-button,input,select,textarea{font:inherit;color:inherit}input,select,textarea{width:100%;border:1px solid #ddd0c5;border-radius:10px;padding:12px;margin:4px 0 12px;background:#fff;font-size:16px}
-textarea{min-height:90px;resize:vertical}label{font-size:13px;color:var(--muted)}
-.hidden{display:none!important}.muted{color:var(--muted);font-size:13px}.err{color:var(--err);white-space:pre-wrap;margin-top:8px}.ok{color:var(--ok);margin-top:8px}
-.btn{border:0;border-radius:12px;padding:12px 16px;background:var(--accent);color:#fff;cursor:pointer;min-height:44px;font-size:15px}.btn.sec{background:#efe5db;color:var(--ink)}.btn.danger{background:var(--err)}.btn.small{padding:8px 12px;min-height:36px;font-size:13px}.btn:disabled{opacity:.5}
-.login{max-width:420px;margin:12vh auto;padding:20px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}
-.top{position:sticky;top:0;z-index:20;background:#f6f0e8f2;backdrop-filter:blur(12px);padding:calc(10px + env(safe-area-inset-top)) 14px 10px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line)}.top h1{font-size:18px;margin:0;flex:1}
-main{padding:12px 12px calc(90px + env(safe-area-inset-bottom));max-width:900px;margin:auto}
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(4,1fr);background:#fffdf9;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-.tabs button{border:0;background:none;padding:10px 4px;font-size:12px;color:var(--muted);position:relative}.tabs button b{display:block;font-size:20px;font-weight:400}.tabs button.on{color:var(--accent);font-weight:700}
-.dot{position:absolute;top:4px;right:calc(50% - 22px);background:var(--err);color:#fff;border-radius:99px;font-size:10px;padding:1px 6px}
-.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:6px}.chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 14px;white-space:nowrap;font-size:13px}.chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
-.row{display:flex;gap:10px;align-items:center}.grow{flex:1;min-width:0}.right{margin-left:auto}.title{font-weight:700;overflow:hidden;text-overflow:ellipsis}
-.pill{display:inline-block;border-radius:99px;padding:3px 10px;font-size:12px;background:#efe5db}.pill.pending{background:#fde9c9}.pill.confirmed,.pill.processing{background:#d9e8f5}.pill.shipped{background:#e3dcf5}.pill.completed{background:#d8ecd9}.pill.cancelled,.pill.rejected{background:#f3d8d4}
-.thumb{width:56px;height:56px;border-radius:10px;background:#eee7df;object-fit:cover;flex:none}
-.sheet{position:fixed;inset:0;z-index:50;background:var(--bg);overflow:auto;padding:0 12px calc(30px + env(safe-area-inset-bottom))}.sheet .top{margin:0 -12px 12px}
-.imgs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 10px}.imgcell{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:#eee7df}.imgcell img{width:100%;height:100%;object-fit:cover}
-.imgcell .x{position:absolute;top:4px;right:4px;width:28px;height:28px;border-radius:50%;border:0;background:#000a;color:#fff}.imgcell .cv{position:absolute;left:4px;bottom:4px;border:0;border-radius:99px;padding:3px 8px;background:#fffd;font-size:11px}.imgcell .cv.is{background:var(--accent);color:#fff}
-.upl{border:2px dashed #cdbab0;border-radius:12px;display:grid;place-items:center;aspect-ratio:1;font-size:13px;color:var(--muted);background:#fffaf5;text-align:center;padding:4px}
-.bar{height:6px;background:#eadfd5;border-radius:6px;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:var(--accent);width:0}
-.item{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
-.bubble{max-width:82%;padding:9px 12px;border-radius:14px;margin:6px 0;white-space:pre-wrap;word-break:break-word;font-size:14px}.bubble.customer{background:#fff;border:1px solid var(--line)}.bubble.admin,.bubble.assistant{background:#e8dccf;margin-left:auto}.bubble small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
-.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(86px + env(safe-area-inset-bottom));background:#333;color:#fff;padding:10px 16px;border-radius:99px;z-index:99;font-size:14px;max-width:90%}
-</style></head><body>
-<section id="login" class="login"><div class="card"><h2 style="margin-top:0">紜朵｜管理後台</h2><div class="muted" style="margin-bottom:12px">商品・訂單・客服集中管理</div>
-<label>Email</label><input id="email" type="email" autocomplete="username" autocapitalize="none" placeholder="管理員 Email"><label>密碼</label><input id="password" type="password" autocomplete="current-password" placeholder="密碼"><button class="btn" id="loginBtn" type="button" style="width:100%">登入後台</button><div id="msg"></div></div></section>
-
-<div id="app" class="hidden">
-<header class="top"><h1 id="pageTitle">訂單</h1><button class="btn sec small" id="refreshBtn">重新整理</button><button class="btn sec small" id="logout">登出</button></header>
-<main id="view"></main>
-<nav class="tabs"><button data-tab="orders"><b>🧾</b>訂單<span class="dot hidden" id="dotOrders"></span></button><button data-tab="products"><b>🧸</b>商品</button><button data-tab="cats"><b>🏷️</b>分類</button><button data-tab="cs"><b>💬</b>客服<span class="dot hidden" id="dotCs"></span></button></nav>
-</div>
-<div id="sheet" class="sheet hidden"></div>
-
+*{box-sizing:border-box}body{margin:0;background:#f7f2ec;color:#4b4039;font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC","PingFang TC",sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}#login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}.login-box{width:100%;max-width:400px;background:#fffdfb;border:1px solid #e8ded5;border-radius:24px;padding:34px 28px;box-shadow:0 15px 50px rgba(80,60,45,.08)}.logo{text-align:center;font-size:30px;font-weight:700;letter-spacing:4px;margin-bottom:6px}.sub{text-align:center;color:#9b8d83;font-size:13px;margin-bottom:28px}label{display:block;font-size:13px;margin:15px 0 7px;color:#6d5e54}input,textarea,select{width:100%;border:1px solid #ded3ca;background:#fff;border-radius:12px;padding:12px 13px;outline:none;color:#4b4039}input:focus,textarea:focus,select:focus{border-color:#9c8778}.btn{border:0;border-radius:11px;padding:11px 16px}.primary{background:#5b4a40;color:#fff}.secondary{border:1px solid #ded3ca;background:#fff;color:#5b4a40}.login-btn{width:100%;margin-top:22px}.error{display:none;margin-top:14px;padding:11px 13px;border-radius:10px;background:#fff0ed;color:#b34f42;font-size:13px;line-height:1.6}#app{display:none}header{position:sticky;top:0;z-index:20;background:rgba(255,253,251,.94);backdrop-filter:blur(12px);border-bottom:1px solid #eadfd6;padding:15px 20px}.header-inner{max-width:1250px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:15px}.brand{font-size:21px;font-weight:700;letter-spacing:3px}main{max-width:1250px;margin:auto;padding:22px 18px 50px}.tabs{display:flex;gap:8px;overflow:auto;margin-bottom:18px}.tab{border:1px solid #ded3ca;background:#fff;padding:10px 17px;border-radius:12px;white-space:nowrap;color:#67584e}.tab.active{background:#5b4a40;color:#fff;border-color:#5b4a40}.panel{background:#fffdfb;border:1px solid #e8ded5;border-radius:18px;padding:18px;margin-bottom:18px}.panel h2{font-size:18px;margin:0 0 16px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:15px}.search{max-width:360px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.full{grid-column:1/-1}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.cards{display:grid;gap:10px}.card{border:1px solid #e6dcd4;background:#fff;border-radius:14px;padding:14px}.row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.title{font-weight:700}.meta{color:#887a70;font-size:13px;line-height:1.7;margin-top:6px}.badge{display:inline-block;padding:4px 8px;border-radius:999px;background:#f2ebe5;font-size:12px;margin-right:5px}.empty{padding:22px;text-align:center;color:#95877d}.modal{position:fixed;inset:0;background:rgba(55,42,34,.35);display:none;align-items:center;justify-content:center;padding:18px;z-index:50}.modal-box{width:100%;max-width:760px;max-height:92vh;overflow:auto;background:#fffdfb;border-radius:20px;padding:20px}.close{float:right;border:0;background:none;font-size:24px;color:#8b7b70}.notice{display:none;margin:10px 0;padding:10px 12px;background:#f5eee8;border-radius:10px;font-size:13px;line-height:1.6}.order-items{white-space:pre-wrap;background:#f7f2ec;border-radius:10px;padding:10px;font-size:13px;margin-top:8px}@media(max-width:680px){.grid{grid-template-columns:1fr}.full{grid-column:auto}.row{display:block}.header-inner{align-items:flex-start}.search{max-width:none}}
+</style>
+</head>
+<body>
+<section id="login"><div class="login-box"><div class="logo">紜朵</div><div class="sub">後台管理系統</div><label>登入 Email</label><input id="email" type="email" autocomplete="username" placeholder="你的 Supabase 管理員 Email"><label>密碼</label><input id="password" type="password" autocomplete="current-password" placeholder="密碼"><button id="loginBtn" class="btn primary login-btn">登入後台</button><div id="loginError" class="error"></div></div></section>
+<section id="app"><header><div class="header-inner"><div class="brand">紜朵｜後台</div><button id="logout" class="btn secondary">登出</button></div></header><main>
+<div class="tabs"><button class="tab active" data-tab="products">商品</button><button class="tab" data-tab="orders">訂單</button><button class="tab" data-tab="add">新增商品</button></div>
+<section id="products" class="tab-panel"><div class="panel"><h2>商品管理</h2><div class="toolbar"><input id="productSearch" class="search" placeholder="搜尋商品名稱／品牌／分類"><select id="productFilter"><option value="all">全部</option><option value="published">已上架</option><option value="hidden">已下架</option></select><button id="refreshProducts" class="btn secondary">重新整理</button></div><div id="productList" class="cards">載入中……</div></div></section>
+<section id="orders" class="tab-panel" style="display:none"><div class="panel"><h2>訂單管理</h2><div class="toolbar"><select id="orderFilter"><option value="all">全部狀態</option><option value="pending">待處理</option><option value="confirmed">已確認</option><option value="arrived">已到貨</option><option value="shipped">已出貨</option><option value="completed">已完成</option><option value="cancelled">已取消</option></select><button id="refreshOrders" class="btn secondary">重新整理</button></div><div id="orderList" class="cards">載入中……</div></div></section>
+<section id="add" class="tab-panel" style="display:none"><div class="panel"><h2 id="formTitle">新增商品</h2><input type="hidden" id="editId"><div class="grid"><div class="full"><label>商品名稱</label><input id="pName"></div><div><label>售價</label><input id="pPrice" type="number" min="0"></div><div><label>原價</label><input id="pOriginal" type="number" min="0"></div><div><label>庫存</label><input id="pStock" type="number" min="0" value="0"></div><div><label>分類</label><select id="pCategory"><option value="">未指定（可留空）</option><option value="character">Sanrio／角色系列</option><option value="life">生活雜貨／海外連線</option></select></div><div><label>品牌（可留空）</label><input id="pBrand"></div><div><label>角色／系列（可留空）</label><input id="pCharacter"></div><div><label>款式／種類（可留空）</label><input id="pProductType" placeholder="例如：吊飾／娃娃／A款、B款"></div><div><label>國家</label><input id="pCountry" placeholder="日本／韓國／美國"></div><div><label>狀態（可留空）</label><select id="pStatus"><option value="">未指定</option><option value="現貨">現貨</option><option value="預購">預購</option></select></div><div><label>到貨時間（可留空）</label><input id="pArrival" placeholder="例如：現貨 1–2 週／預購 4–8 週"></div><div><label>排序</label><input id="pSort" type="number" value="0"></div><div><label>購買上限</label><input id="pLimit" type="number" min="0" placeholder="不限制留空"></div><div class="full"><label>商品圖片網址（每行一張）</label><textarea id="pImages" rows="4" placeholder="https://……"></textarea></div><div class="full"><label>商品介紹</label><textarea id="pDescription" rows="6"></textarea></div><div class="full"><label>標籤（逗號分隔）</label><input id="pTags" placeholder="正版授權,Sanrio,海外連線"></div><div class="full"><label>數量優惠 JSON（可留空）</label><textarea id="pPromos" rows="3" placeholder='[{"min":2,"price":520}]'></textarea></div><div class="full"><label><input id="pPublished" type="checkbox" checked style="width:auto;margin-right:7px"> 上架</label></div></div><div id="formNotice" class="notice"></div><div class="actions"><button id="saveProduct" class="btn primary">儲存商品</button><button id="newProduct" class="btn secondary">清空／新增</button></div></div></section>
+</main></section>
+<div id="modal" class="modal"><div class="modal-box"><button id="closeModal" class="close">×</button><h2>訂單內容</h2><div id="modalContent"></div></div></div>
 <script>
-const SUPA='https://fefaljdgngnofvtohwkj.supabase.co',KEY='sb_publishable_sZw9gVUlGRXN5Iz3PD5uBg_qDgubHQ5',BUCKET='product-images';
+const SUPABASE_URL="https://fefaljdgngnofvtohwkj.supabase.co";
+const SUPABASE_KEY="sb_publishable_sZw9gVUlGRXN5Iz3PD5uBg_qDgubHQ5";
+const H={"apikey":SUPABASE_KEY,"Content-Type":"application/json"};
+let products=[],orders=[];
 const $=id=>document.getElementById(id);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const money=n=>'NT$ '+Number(n||0).toLocaleString();
-const STATUS={pending:'待確認',confirmed:'已確認',processing:'處理中',shipped:'已出貨',completed:'已完成',cancelled:'已取消',rejected:'已拒絕'};
-const NEXT={pending:['confirmed','cancelled'],confirmed:['processing','shipped','cancelled'],processing:['shipped','cancelled'],shipped:['completed'],completed:[],cancelled:[],rejected:[]};
-const ACTION={confirmed:'確認訂單',processing:'處理中',shipped:'標記已出貨',completed:'標記完成',cancelled:'取消訂單'};
-let S={tab:'orders',orders:[],products:[],cats:[],convs:[],handoffs:[],orderFilter:'all',csMode:'handoff',user:null};
-
-function toast(t){const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),2600)}
-function show(t,c='err'){const e=$('msg');e.className=c;e.textContent=t}
-
-/* ── 登入／token ── */
-const tok=()=>localStorage.getItem('yundo_access_token')||'';
-function clearTokens(){localStorage.removeItem('yundo_access_token');localStorage.removeItem('yundo_refresh_token')}
-async function refresh(){const rt=localStorage.getItem('yundo_refresh_token');if(!rt)return false;
-  const r=await fetch(SUPA+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY},body:JSON.stringify({refresh_token:rt})});
-  if(!r.ok)return false;const d=await r.json();localStorage.setItem('yundo_access_token',d.access_token||'');localStorage.setItem('yundo_refresh_token',d.refresh_token||rt);return true}
-async function authed(url,opt={},retry=true){
-  opt.headers={apikey:KEY,Authorization:'Bearer '+tok(),...(opt.headers||{})};
-  let r=await fetch(url,opt);
-  if((r.status===401||(r.status===400&&false))&&retry&&await refresh()){opt.headers.Authorization='Bearer '+tok();r=await fetch(url,opt)}
-  return r}
-async function rest(path,opt={}){
-  opt.headers={'Content-Type':'application/json',...(opt.headers||{})};
-  const r=await authed(SUPA+'/rest/v1/'+path,opt);const t=await r.text();
-  if(!r.ok){let m=t;try{const j=JSON.parse(t);m=j.message||j.hint||t}catch(e){}
-    if(/JWT expired/i.test(m)&&await refresh()){return rest(path,opt)}throw Error(m||r.status)}
-  return t?JSON.parse(t):null}
-async function api(path,body){const r=await authed('/api/'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
-  const j=await r.json().catch(()=>({}));if(!r.ok)throw Error(j.error||('錯誤 '+r.status));return j}
-
-async function login(){
-  const email=$('email').value.trim(),password=$('password').value;if(!email||!password){show('請輸入 Email 與密碼');return}
-  const b=$('loginBtn');b.disabled=true;b.textContent='登入中…';show('');
-  try{const r=await fetch(SUPA+'/auth/v1/token?grant_type=password',{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY},body:JSON.stringify({email,password})});
-    const d=await r.json();if(!r.ok)throw Error(d.error_description||d.msg||d.message||'登入失敗');
-    localStorage.setItem('yundo_access_token',d.access_token||'');localStorage.setItem('yundo_refresh_token',d.refresh_token||'');
-    await enter()}catch(e){show('登入失敗：'+e.message)}finally{b.disabled=false;b.textContent='登入後台'}}
-async function enter(){
-  const r=await authed(SUPA+'/auth/v1/user');if(!r.ok)throw Error('登入已過期');
-  const u=await r.json();S.user=u;
-  const adm=await rest('admin_users?user_id=eq.'+encodeURIComponent(u.id)+'&select=user_id');
-  if(!adm.length){clearTokens();throw Error('這個帳號不是管理員')}
-  $('login').classList.add('hidden');$('app').classList.remove('hidden');await go(S.tab)}
-$('loginBtn').onclick=login;$('password').addEventListener('keydown',e=>{if(e.key==='Enter')login()});
-$('logout').onclick=()=>{clearTokens();location.reload()};
-$('refreshBtn').onclick=()=>go(S.tab);
-document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>go(b.dataset.tab));
-
-const TITLES={orders:'訂單',products:'商品',cats:'商品分類',cs:'客服'};
-async function go(tab){S.tab=tab;$('pageTitle').textContent=TITLES[tab];
-  document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
-  $('view').innerHTML='<div class="muted" style="padding:20px">載入中…</div>';
-  try{if(tab==='orders')await loadOrders();if(tab==='products')await loadProducts();if(tab==='cats')await loadCats();if(tab==='cs')await loadCs();}
-  catch(e){$('view').innerHTML='<div class="card err">載入失敗：'+esc(e.message)+'</div>'}
-  badges()}
-async function badges(){try{const o=await rest('orders?status=eq.pending&select=id');const d=$('dotOrders');d.textContent=o.length;d.classList.toggle('hidden',!o.length);
-  const h=await rest('assistant_handoffs?status=eq.open&select=id');const c=$('dotCs');c.textContent=h.length;c.classList.toggle('hidden',!h.length)}catch(e){}}
-
-/* ── 訂單 ── */
-async function loadOrders(){S.orders=await rest('orders?select=*&order=created_at.desc&limit=200');renderOrders()}
-function renderOrders(){
-  const f=S.orderFilter,list=S.orders.filter(o=>f==='all'||o.status===f);
-  const keys=['all','pending','confirmed','processing','shipped','completed','cancelled'];
-  $('view').innerHTML=`<div class="chips">${keys.map(k=>`<button class="chip ${f===k?'on':''}" data-f="${k}">${k==='all'?'全部':STATUS[k]} ${k==='all'?S.orders.length:S.orders.filter(o=>o.status===k).length}</button>`).join('')}</div>`+
-  (list.map(o=>`<div class="card" data-oid="${esc(o.id)}" style="cursor:pointer"><div class="row"><span class="title">${esc(o.order_no)}</span><span class="pill ${esc(o.status)} right">${esc(STATUS[o.status]||o.status)}</span></div><div class="muted">${esc(o.name)}｜${esc(o.instagram||'')}｜${new Date(o.created_at).toLocaleString('zh-TW')}</div><div class="row" style="margin-top:6px"><span class="muted">${(o.items||[]).reduce((a,i)=>a+Number(i.qty||i.quantity||0),0)} 件</span><b class="right">${money(o.total)}</b></div></div>`).join('')||'<div class="card muted">目前沒有訂單。</div>');
-  document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{S.orderFilter=b.dataset.f;renderOrders()});
-  document.querySelectorAll('[data-oid]').forEach(c=>c.onclick=()=>orderDetail(c.dataset.oid))}
-function orderDetail(id){const o=S.orders.find(x=>x.id===id);if(!o)return;
-  const acts=(NEXT[o.status]||[]);
-  openSheet(`<div class="top"><button class="btn sec small" onclick="closeSheet()">← 返回</button><h1>${esc(o.order_no)}</h1></div>
-  <div class="card"><span class="pill ${esc(o.status)}">${esc(STATUS[o.status]||o.status)}</span> <span class="muted">${new Date(o.created_at).toLocaleString('zh-TW')}</span>
-  ${(o.items||[]).map(i=>`<div class="item"><span>${esc(i.name)} × ${Number(i.qty||i.quantity||0)}</span><span>${money((i.price||0)*(i.qty||i.quantity||0))}</span></div>`).join('')}
-  <div class="item"><b>合計</b><b>${money(o.total)}</b></div></div>
-  <div class="card"><div class="item"><span>姓名</span><span>${esc(o.name)}</span></div><div class="item"><span>IG／社群</span><span>${esc(o.instagram||'')}</span></div><div class="item"><span>手機</span><a href="tel:${esc(o.phone||'')}">${esc(o.phone||'')}</a></div><div class="item"><span>取貨</span><span>${esc(o.store||'')}</span></div><div class="item"><span>門市</span><span>${esc(o.store_name||'')}</span></div><div class="item"><span>門市地址</span><span style="text-align:right">${esc(o.store_address||'')}</span></div>${o.note?`<div class="item"><span>備註</span><span>${esc(o.note)}</span></div>`:''}</div>
-  <div id="oMsg"></div>${acts.map(a=>`<button class="btn ${a==='cancelled'?'danger':''}" style="width:100%;margin-bottom:8px" data-act="${a}">${ACTION[a]}</button>`).join('')||'<div class="muted">此訂單已結束，無法再變更狀態。</div>'}`);
-  document.querySelectorAll('[data-act]').forEach(b=>b.onclick=async()=>{
-    const st=b.dataset.act;if(st==='cancelled'&&!confirm('確定取消這筆訂單？庫存會釋放，且無法恢復。'))return;
-    b.disabled=true;try{await api('order',{order_id:o.id,status:st});toast('已更新：'+STATUS[st]);closeSheet();await loadOrders();badges()}
-    catch(e){b.disabled=false;$('oMsg').innerHTML='<div class="err">'+esc(e.message)+'</div>'}})}
-
-/* ── 分類 ── */
-async function loadCats(){S.cats=await rest('categories?select=*&order=sort_order.asc,created_at.asc');S.products=await rest('products?select=id,main_cat');renderCats()}
-function renderCats(){const used=n=>S.products.filter(p=>p.main_cat===n).length;
-  $('view').innerHTML=`<div class="card"><label>新增分類</label><div class="row"><input id="newCat" placeholder="分類名稱" style="margin:0"><button class="btn" id="addCat">新增</button></div><div id="cMsg"></div></div>`+
-  S.cats.map((c,i)=>`<div class="card"><div class="row"><div class="grow"><div class="title">${esc(c.name)}</div><div class="muted">${used(c.name)} 件商品｜${c.active?'顯示中':'已隱藏'}</div></div>
-  <button class="btn sec small" data-up="${i}" ${i===0?'disabled':''}>↑</button><button class="btn sec small" data-dn="${i}" ${i===S.cats.length-1?'disabled':''}>↓</button></div>
-  <div class="row" style="margin-top:8px"><button class="btn sec small" data-ren="${esc(c.id)}">改名</button><button class="btn sec small" data-tog="${esc(c.id)}">${c.active?'隱藏':'顯示'}</button><button class="btn danger small right" data-del="${esc(c.id)}">刪除</button></div></div>`).join('');
-  const msg=t=>$('cMsg')&&($('cMsg').innerHTML='<div class="err">'+esc(t)+'</div>');
-  $('addCat').onclick=async()=>{const n=$('newCat').value.trim();if(!n)return msg('請輸入分類名稱');
-    try{await rest('categories',{method:'POST',body:JSON.stringify({name:n,sort_order:S.cats.length+1})});toast('已新增');await loadCats()}catch(e){msg(/duplicate|unique/i.test(e.message)?'已有同名分類':e.message)}};
-  document.querySelectorAll('[data-ren]').forEach(b=>b.onclick=async()=>{const c=S.cats.find(x=>x.id===b.dataset.ren),n=(prompt('新的分類名稱',c.name)||'').trim();if(!n||n===c.name)return;
-    try{await rest('categories?id=eq.'+c.id,{method:'PATCH',body:JSON.stringify({name:n})});await rest('products?main_cat=eq.'+encodeURIComponent(c.name),{method:'PATCH',body:JSON.stringify({main_cat:n})});toast('已改名');await loadCats()}catch(e){msg(e.message)}});
-  document.querySelectorAll('[data-tog]').forEach(b=>b.onclick=async()=>{const c=S.cats.find(x=>x.id===b.dataset.tog);try{await rest('categories?id=eq.'+c.id,{method:'PATCH',body:JSON.stringify({active:!c.active})});await loadCats()}catch(e){msg(e.message)}});
-  document.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{const c=S.cats.find(x=>x.id===b.dataset.del);
-    if(used(c.name))return msg('「'+c.name+'」底下還有 '+used(c.name)+' 件商品，請先把商品改到其他分類再刪除。');
-    if(!confirm('刪除分類「'+c.name+'」？'))return;try{await rest('categories?id=eq.'+c.id,{method:'DELETE'});toast('已刪除');await loadCats()}catch(e){msg(e.message)}});
-  const swap=async(i,j)=>{const a=S.cats[i],b=S.cats[j];try{await rest('categories?id=eq.'+a.id,{method:'PATCH',body:JSON.stringify({sort_order:j+1})});await rest('categories?id=eq.'+b.id,{method:'PATCH',body:JSON.stringify({sort_order:i+1})});await loadCats()}catch(e){msg(e.message)}};
-  document.querySelectorAll('[data-up]').forEach(b=>b.onclick=()=>swap(+b.dataset.up,+b.dataset.up-1));
-  document.querySelectorAll('[data-dn]').forEach(b=>b.onclick=()=>swap(+b.dataset.dn,+b.dataset.dn+1))}
-
-/* ── 商品 ── */
-async function loadProducts(){[S.products,S.cats]=await Promise.all([rest('products?select=*&order=created_at.desc&limit=500'),rest('categories?select=*&order=sort_order.asc')]);renderProducts()}
-function renderProducts(){
-  $('view').innerHTML=`<button class="btn" id="addP" style="width:100%;margin-bottom:10px">＋ 新增商品</button>`+
-  (S.products.map(p=>`<div class="card"><div class="row" data-pid="${esc(p.id)}" style="cursor:pointer">${(p.images||[])[0]?`<img class="thumb" src="${esc(p.images[0])}" alt="">`:'<div class="thumb"></div>'}<div class="grow"><div class="title">${esc(p.name)}</div><div class="muted">${money(p.price)}｜庫存 ${p.stock==null?'不追蹤':p.stock}｜已保留 ${p.reserved_stock||0}</div><div class="muted">${esc(p.main_cat||'未分類')}｜${p.published?'<span style="color:var(--ok)">上架中</span>':'未上架'}</div></div></div></div>`).join('')||'<div class="card muted">還沒有商品，按上方新增。</div>');
-  $('addP').onclick=()=>productForm(null);document.querySelectorAll('[data-pid]').forEach(c=>c.onclick=()=>productForm(S.products.find(p=>p.id===c.dataset.pid)))}
-
-let F=null;
-function productForm(p){
-  F={id:p?.id||null,images:[...(p?.images||[])],removed:[],busy:0};
-  const catOpts=[...new Set([...S.cats.map(c=>c.name),...(p?.main_cat?[p.main_cat]:[])])];
-  openSheet(`<div class="top"><button class="btn sec small" onclick="closeSheet()">← 返回</button><h1>${p?'編輯商品':'新增商品'}</h1></div>
-  <div class="card"><label>商品圖片／相簿（第一張為封面）</label><div class="imgs" id="imgs"></div><div id="upBar" class="bar hidden"><i></i></div><div id="upMsg" class="muted"></div>
-  <input id="fAlbum" type="file" accept="image/*" multiple class="hidden"><input id="fCam" type="file" accept="image/*" capture="environment" class="hidden">
-  <div class="row"><button type="button" class="btn grow" id="pickAlbum">📷 從相簿選取</button><button type="button" class="btn sec grow" id="pickCam">拍照</button></div></div>
-  <div class="card"><label>商品名稱 *</label><input id="fName" value="${esc(p?.name||'')}" maxlength="120">
-  <div class="row"><div class="grow"><label>價格 (NT$) *</label><input id="fPrice" type="number" inputmode="numeric" min="0" value="${p?.price??''}"></div><div class="grow"><label>庫存（留空＝不追蹤）</label><input id="fStock" type="number" inputmode="numeric" min="0" value="${p?.stock??''}"></div></div>
-  <label>分類</label><select id="fCat"><option value="">未分類</option>${catOpts.map(c=>`<option ${p?.main_cat===c?'selected':''}>${esc(c)}</option>`).join('')}</select>
-  <div class="row"><div class="grow"><label>品牌</label><input id="fBrand" value="${esc(p?.brand||'')}"></div><div class="grow"><label>角色／系列</label><input id="fChar" value="${esc(p?.character||'')}"></div></div>
-  <div class="row"><div class="grow"><label>供應狀態</label><select id="fStatus">${['現貨','預購','海外連線'].map(s=>`<option ${(p?.status||'現貨')===s?'selected':''}>${s}</option>`).join('')}</select></div><div class="grow"><label>每單限購（留空＝不限）</label><input id="fLimit" type="number" inputmode="numeric" min="1" value="${p?.purchase_limit??''}"></div></div>
-  <label>到貨時間</label><input id="fArr" value="${esc(p?.arrival_time||'')}" placeholder="例：現貨約 1–2 週">
-  <label>商品說明</label><textarea id="fDesc">${esc(p?.description||'')}</textarea>
-  <label style="display:flex;gap:8px;align-items:center;color:var(--ink);font-size:15px"><input id="fPub" type="checkbox" style="width:22px;margin:0" ${p?.published?'checked':''}> 上架（客人看得到）</label></div>
-  <div id="pMsg"></div><button class="btn" id="saveP" style="width:100%;margin-bottom:8px">儲存商品</button>${p?'<button class="btn danger" id="delP" style="width:100%">刪除商品</button>':''}`);
-  drawImgs();
-  $('pickAlbum').onclick=()=>$('fAlbum').click();$('pickCam').onclick=()=>$('fCam').click();
-  $('fAlbum').onchange=e=>uploadFiles(e.target.files,e.target);$('fCam').onchange=e=>uploadFiles(e.target.files,e.target);
-  $('saveP').onclick=saveProduct;if(p)$('delP').onclick=()=>deleteProduct(p)}
-function drawImgs(){$('imgs').innerHTML=F.images.map((u,i)=>`<div class="imgcell"><img src="${esc(u)}" alt=""><button class="x" data-rm="${i}" aria-label="移除">×</button><button class="cv ${i===0?'is':''}" data-cv="${i}">${i===0?'封面':'設為封面'}</button></div>`).join('')+`<div class="upl" id="upl">點下方按鈕<br>加入照片</div>`;
-  document.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{const [u]=F.images.splice(+b.dataset.rm,1);F.removed.push(u);drawImgs()});
-  document.querySelectorAll('[data-cv]').forEach(b=>b.onclick=()=>{const i=+b.dataset.cv;if(!i)return;const [u]=F.images.splice(i,1);F.images.unshift(u);drawImgs()});
-  $('upl').onclick=()=>$('fAlbum').click()}
-
-/* 圖片：讀取（含 iPhone 相簿）→ 轉正方向 → 縮到最長邊 1600px → JPEG → 上傳 Storage */
-async function toJpeg(file){
-  let bmp;try{bmp=await createImageBitmap(file,{imageOrientation:'from-image'})}catch(e){
-    bmp=await new Promise((res,rej)=>{const im=new Image(),u=URL.createObjectURL(file);im.onload=()=>{res(im)};im.onerror=()=>rej(Error('無法讀取這張圖片（格式不支援）'));im.src=u})}
-  const w=bmp.width||bmp.naturalWidth,h=bmp.height||bmp.naturalHeight,k=Math.min(1,1600/Math.max(w,h));
-  const c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(bmp,0,0,c.width,c.height);
-  return await new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej(Error('圖片轉換失敗')),'image/jpeg',.85))}
-async function uploadFiles(files,input){
-  files=[...files];if(!files.length)return;const bar=$('upBar'),msg=$('upMsg');bar.classList.remove('hidden');F.busy++;let ok=0,fail=[];
-  for(let i=0;i<files.length;i++){
-    msg.textContent=`上傳中 ${i+1}/${files.length}…`;bar.firstChild.style.width=Math.round(i/files.length*100)+'%';
-    try{const blob=await toJpeg(files[i]);const path='p/'+Date.now()+'-'+Math.random().toString(36).slice(2,8)+'.jpg';
-      const r=await authed(SUPA+'/storage/v1/object/'+BUCKET+'/'+path,{method:'POST',headers:{'Content-Type':'image/jpeg','x-upsert':'false'},body:blob});
-      if(!r.ok){const t=await r.text();throw Error(t.slice(0,120))}
-      F.images.push(SUPA+'/storage/v1/object/public/'+BUCKET+'/'+path);ok++;drawImgs()}
-    catch(e){fail.push((files[i].name||'圖片')+'：'+e.message)}}
-  F.busy--;bar.firstChild.style.width='100%';setTimeout(()=>bar.classList.add('hidden'),600);
-  msg.innerHTML=(ok?`已上傳 ${ok} 張（記得按「儲存商品」）`:'')+(fail.length?'<div class="err">'+fail.map(esc).join('<br>')+'</div>':'');
-  if(input)input.value=''}
-const pathOf=u=>{const m=String(u).match(/\/object\/public\/product-images\/(.+)$/);return m?m[1]:null};
-async function dropFiles(urls){for(const u of urls){const p=pathOf(u);if(p)try{await authed(SUPA+'/storage/v1/object/'+BUCKET+'/'+p,{method:'DELETE'})}catch(e){}}}
-async function saveProduct(){
-  const m=$('pMsg'),name=$('fName').value.trim(),price=$('fPrice').value;m.innerHTML='';
-  if(F.busy)return m.innerHTML='<div class="err">圖片還在上傳，請稍候</div>';
-  if(!name)return m.innerHTML='<div class="err">請輸入商品名稱</div>';
-  if(price===''||Number(price)<0||!Number.isFinite(Number(price)))return m.innerHTML='<div class="err">請輸入正確價格</div>';
-  const st=$('fStock').value,lim=$('fLimit').value;
-  if(st!==''&&(Number(st)<0||!Number.isInteger(Number(st))))return m.innerHTML='<div class="err">庫存必須是 0 以上的整數</div>';
-  const pub=$('fPub').checked;
-  const body={name,price:Math.round(Number(price)),stock:st===''?null:Number(st),purchase_limit:lim===''?null:Number(lim),main_cat:$('fCat').value||null,brand:$('fBrand').value.trim()||null,character:$('fChar').value.trim()||null,status:$('fStatus').value,arrival_time:$('fArr').value.trim()||null,description:$('fDesc').value.trim()||null,images:F.images,og_image:F.images[0]||null,published:pub};
-  if(pub)body.published_at=new Date().toISOString();
-  const b=$('saveP');b.disabled=true;b.textContent='儲存中…';
-  try{if(F.id)await rest('products?id=eq.'+F.id,{method:'PATCH',body:JSON.stringify(body)});else await rest('products',{method:'POST',body:JSON.stringify(body)});
-    await dropFiles(F.removed);toast('商品已儲存');closeSheet();await loadProducts()}
-  catch(e){m.innerHTML='<div class="err">儲存失敗：'+esc(e.message)+'</div>';b.disabled=false;b.textContent='儲存商品'}}
-async function deleteProduct(p){if(!confirm('確定刪除「'+p.name+'」？此動作無法復原（已下的訂單不受影響）。'))return;
-  try{await rest('products?id=eq.'+p.id,{method:'DELETE'});await dropFiles(p.images||[]);toast('已刪除');closeSheet();await loadProducts()}catch(e){$('pMsg').innerHTML='<div class="err">刪除失敗：'+esc(e.message)+'</div>'}}
-
-/* ── 客服 ── */
-async function loadCs(){[S.convs,S.handoffs]=await Promise.all([rest('conversations?select=id,status,ai_enabled,created_at,updated_at,customers(display_name,picture_url)&order=updated_at.desc&limit=100'),rest('assistant_handoffs?select=*&status=eq.open&order=created_at.desc')]);renderCs()}
-function renderCs(){const m=S.csMode;const cname=c=>c.customers?.display_name||'LINE 客人';
-  let body='';
-  if(m==='handoff')body=S.handoffs.map(h=>{const c=S.convs.find(x=>x.id===h.conversation_id);return `<div class="card" data-cv="${esc(h.conversation_id)}" style="cursor:pointer"><div class="row"><span class="title">${esc(c?cname(c):'客人')}</span><span class="pill pending right">待處理</span></div><div class="muted">${esc(h.reason||'')}</div></div>`}).join('')||'<div class="card muted">目前沒有需要處理的事項 🎉</div>';
-  else body=S.convs.map(c=>`<div class="card" data-cv="${esc(c.id)}" style="cursor:pointer"><div class="row"><span class="title">${esc(cname(c))}</span><span class="muted right">${c.ai_enabled?'AI 回覆中':'人工接手'}</span></div><div class="muted">${new Date(c.updated_at||c.created_at).toLocaleString('zh-TW')}</div></div>`).join('')||'<div class="card muted">還沒有對話。客人在 LINE 傳訊息後會出現在這裡。</div>';
-  $('view').innerHTML=`<div class="chips"><button class="chip ${m==='handoff'?'on':''}" data-m="handoff">需要我處理 ${S.handoffs.length}</button><button class="chip ${m==='all'?'on':''}" data-m="all">全部對話 ${S.convs.length}</button></div>`+body;
-  document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{S.csMode=b.dataset.m;renderCs()});
-  document.querySelectorAll('[data-cv]').forEach(c=>c.onclick=()=>openConv(c.dataset.cv))}
-async function openConv(id){const c=S.convs.find(x=>x.id===id);
-  const msgs=await rest('messages?conversation_id=eq.'+encodeURIComponent(id)+'&select=*&order=created_at.asc&limit=200');
-  const hs=S.handoffs.filter(h=>h.conversation_id===id);
-  openSheet(`<div class="top"><button class="btn sec small" onclick="closeSheet();go('cs')">← 返回</button><h1>${esc(c?.customers?.display_name||'客人')}</h1></div>
-  ${hs.map(h=>`<div class="card"><b>待處理：</b>${esc(h.reason||'')}<br><button class="btn small" style="margin-top:8px" data-res="${esc(h.id)}">標記已處理</button></div>`).join('')}
-  <div id="thread">${msgs.map(x=>`<div class="bubble ${esc(x.sender_type)}">${esc(x.content)}<small>${x.sender_type==='customer'?'客人':x.sender_type==='admin'?'紜朵':'小幫手'}｜${new Date(x.created_at).toLocaleString('zh-TW')}</small></div>`).join('')||'<div class="muted">沒有訊息</div>'}</div>
-  <div class="card" style="margin-top:12px"><textarea id="reply" placeholder="輸入要回覆客人的內容"></textarea><div id="rMsg"></div><div class="row"><button class="btn grow" id="sendR">傳送到 LINE</button><button class="btn sec" id="resumeAi">${c?.ai_enabled?'AI 回覆中':'恢復 AI'}</button></div></div>`);
-  document.querySelectorAll('[data-res]').forEach(b=>b.onclick=async()=>{try{await rest('assistant_handoffs?id=eq.'+b.dataset.res,{method:'PATCH',body:JSON.stringify({status:'resolved',resolved_at:new Date().toISOString()})});toast('已標記處理');closeSheet();await go('cs')}catch(e){toast(e.message)}});
-  $('sendR').onclick=async()=>{const t=$('reply').value.trim();if(!t)return;const b=$('sendR');b.disabled=true;
-    try{await api('message',{conversation_id:id,content:t});toast('已傳送');await openConv(id);await loadCs()}catch(e){$('rMsg').innerHTML='<div class="err">'+esc(e.message)+'</div>';b.disabled=false}};
-  $('resumeAi').onclick=async()=>{try{await api('message',{conversation_id:id,action:'resume_ai'});for(const h of hs)await rest('assistant_handoffs?id=eq.'+h.id,{method:'PATCH',body:JSON.stringify({status:'resolved',resolved_at:new Date().toISOString()})});toast('已恢復 AI 回覆');closeSheet();await go('cs')}catch(e){$('rMsg').innerHTML='<div class="err">'+esc(e.message)+'</div>'}};
-  const th=$('thread');th.parentElement.scrollTop=th.parentElement.scrollHeight}
-
-function openSheet(h){const s=$('sheet');s.innerHTML=h;s.classList.remove('hidden');s.scrollTop=0;document.body.style.overflow='hidden'}
-function closeSheet(){$('sheet').classList.add('hidden');$('sheet').innerHTML='';document.body.style.overflow=''}
-(async()=>{if(tok()){try{await enter()}catch(e){clearTokens();show(e.message==='登入已過期'?'登入已過期，請重新登入':e.message)}}})();
-</script></body></html>
+function esc(v){return String(v??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#039;")}
+async function api(path,opt={}){const r=await fetch(SUPABASE_URL+"/rest/v1/"+path,{...opt,headers:{...H,...(opt.headers||{})}});const t=await r.text();if(!r.ok)throw new Error(t||r.statusText);return t?JSON.parse(t):null}
+async function auth(path,opt={}){const r=await fetch(SUPABASE_URL+"/auth/v1/"+path,{...opt,headers:{...H,...(opt.headers||{})}});const t=await r.text();if(!r.ok)throw new Error(t||r.statusText);return t?JSON.parse(t):null}
+function token(){return sessionStorage.getItem("yundo_access_token")}
+function authedHeaders(){return {"apikey":SUPABASE_KEY,"Authorization":"Bearer "+token(),"Content-Type":"application/json"}}
+async function authApi(path,opt={}){const r=await fetch(SUPABASE_URL+"/rest/v1/"+path,{...opt,headers:{...authedHeaders(),...(opt.headers||{})}});const t=await r.text();if(!r.ok)throw new Error(t||r.statusText);return t?JSON.parse(t):null}
+async function login(){const e=$("email").value.trim(),p=$("password").value;$("loginError").style.display="none";if(!e||!p){showLoginError("請輸入 Email 與密碼");return}$("loginBtn").disabled=true;$("loginBtn").textContent="登入中……";try{const d=await auth("token?grant_type=password",{method:"POST",body:JSON.stringify({email:e,password:p})});sessionStorage.setItem("yundo_access_token",d.access_token);sessionStorage.setItem("yundo_refresh_token",d.refresh_token||"");showApp()}catch(x){showLoginError("登入失敗："+x.message)}finally{$("loginBtn").disabled=false;$("loginBtn").textContent="登入後台"}}
+function showLoginError(x){$("loginError").textContent=x;$("loginError").style.display="block"}
+function showApp(){$("login").style.display="none";$('app').style.display="block";loadProducts();loadOrders()}
+async function loadProducts(){try{products=await authApi("products?select=*&order=sort_order.asc,created_at.desc");renderProducts()}catch(x){$("productList").innerHTML='<div class="card">商品讀取失敗：'+esc(x.message)+'</div>'}}
+function renderProducts(){const q=$("productSearch").value.trim().toLowerCase(),f=$("productFilter").value;let a=products.filter(p=>(f==='all'||(f==='published'?p.published:!p.published))&&(!q||[p.name,p.brand,p.main_cat,p.character].join(' ').toLowerCase().includes(q)));if(!a.length){$("productList").innerHTML='<div class="empty">沒有符合的商品</div>';return}$("productList").innerHTML=a.map(p=>`<div class="card"><div class="row"><div><div class="title">${esc(p.name||'未命名')}</div><div class="meta"><span class="badge">${esc(p.status||'')}</span>${p.published?'<span class="badge">上架</span>':'<span class="badge">下架</span>'}<br>售價 NT$${p.price??0}　庫存 ${p.stock??0}<br>品牌 ${esc(p.brand||'-')}　分類 ${esc(p.main_cat||'-')}</div></div><div class="actions"><button class="btn secondary" onclick="editProduct('${p.id}')">編輯</button><button class="btn secondary" onclick="toggleProduct('${p.id}',${!p.published})">${p.published?'下架':'上架'}</button><button class="btn secondary" onclick="deleteProduct('${p.id}')">刪除</button></div></div></div>`).join('')}
+function resetForm(){["editId","pName","pPrice","pOriginal","pCategory","pBrand","pCharacter","pProductType","pCountry","pArrival","pImages","pDescription","pTags","pPromos"].forEach(id=>$(id).value="");$("pStock").value=0;$("pSort").value=0;$("pLimit").value="";$("pStatus").value="";$("pPublished").checked=true;$("formTitle").textContent="新增商品";$("formNotice").style.display="none"}
+function editProduct(id){const p=products.find(x=>x.id===id);if(!p)return;$("editId").value=p.id;$("pName").value=p.name||"";$("pPrice").value=p.price??"";$("pOriginal").value=p.original_price??"";$("pStock").value=p.stock??0;$("pCategory").value=(p.main_cat==="Sanrio"||p.main_cat==="三麗鷗"||p.main_cat==="Sanrio（三麗鷗）"?"character":(p.main_cat==="生活雜貨"||p.main_cat==="海外連線"?"life":p.main_cat||""));$("pBrand").value=p.brand||"";$("pCharacter").value=p.character||"";$("pProductType").value=p.product_type||"";$("pCountry").value=p.country||"";$("pStatus").value=p.status||"現貨";$("pArrival").value=p.arrival_time||"";$("pSort").value=p.sort_order??0;$("pLimit").value=p.purchase_limit??"";$("pImages").value=Array.isArray(p.images)?p.images.join('\n'):"";$("pDescription").value=p.description||"";$("pTags").value=Array.isArray(p.tags)?p.tags.join(','):"";$("pPromos").value=p.quantity_promotions?JSON.stringify(p.quantity_promotions):"";$("pPublished").checked=!!p.published;$("formTitle").textContent="編輯商品";switchTab('add');window.scrollTo({top:0,behavior:'smooth'})}
+async function saveProduct(){const id=$("editId").value;const name=$("pName").value.trim();if(!name){notice("請輸入商品名稱",true);return}let promos=[];if($("pPromos").value.trim()){try{promos=JSON.parse($("pPromos").value)}catch(e){notice("數量優惠 JSON 格式錯誤",true);return}}const cat=$("pCategory").value.trim();const status=$("pStatus").value.trim();const body={name,price:Number($("pPrice").value||0),original_price:$("pOriginal").value?Number($("pOriginal").value):null,stock:Number($("pStock").value||0),main_cat:cat||"life",brand:$("pBrand").value.trim(),character:$("pCharacter").value.trim(),product_type:$("pProductType").value.trim(),country:$("pCountry").value.trim(),arrival_time:$("pArrival").value.trim(),sort_order:Number($("pSort").value||0),purchase_limit:$("pLimit").value?Number($("pLimit").value):null,images:$("pImages").value.split(/\n+/).map(x=>x.trim()).filter(Boolean),description:$("pDescription").value.trim(),tags:$("pTags").value.split(',').map(x=>x.trim()).filter(Boolean),quantity_promotions:promos,published:$("pPublished").checked,published_at:$("pPublished").checked?new Date().toISOString():null};if(status)body.status=status;try{if(id)await authApi("products?id=eq."+encodeURIComponent(id),{method:"PATCH",headers:{"Prefer":"return=minimal"},body:JSON.stringify(body)});else await authApi("products",{method:"POST",headers:{"Prefer":"return=minimal"},body:JSON.stringify(body)});notice(id?"商品已更新":"商品已新增");resetForm();await loadProducts();switchTab('products')}catch(x){notice("儲存失敗："+x.message,true)}}
+function notice(t,bad=false){$("formNotice").textContent=t;$("formNotice").style.display="block";$("formNotice").style.background=bad?'#fff0ed':'#f5eee8';$("formNotice").style.color=bad?'#b34f42':'inherit'}
+async function toggleProduct(id,v){try{await authApi("products?id=eq."+encodeURIComponent(id),{method:"PATCH",headers:{"Prefer":"return=minimal"},body:JSON.stringify({published:v,published_at:v?new Date().toISOString():null})});await loadProducts()}catch(x){alert('更新失敗：'+x.message)}}
+async function deleteProduct(id){if(!confirm('確定刪除此商品？'))return;try{await authApi("products?id=eq."+encodeURIComponent(id),{method:"DELETE"});await loadProducts()}catch(x){alert('刪除失敗：'+x.message)}}
+async function loadOrders(){try{orders=await authApi("orders?select=*&order=created_at.desc");renderOrders()}catch(x){$("orderList").innerHTML='<div class="card">訂單讀取失敗：'+esc(x.message)+'</div>'}}
+function renderOrders(){const f=$("orderFilter").value,a=orders.filter(o=>f==='all'||o.status===f);if(!a.length){$("orderList").innerHTML='<div class="empty">沒有訂單</div>';return}$("orderList").innerHTML=a.map(o=>`<div class="card"><div class="row"><div><div class="title">${esc(o.order_no||o.id)}</div><div class="meta">${esc(o.name||'-')}　${esc(o.phone||'-')}<br>取貨：${esc(o.store||'-')} ${esc(o.store_name||'')}<br>狀態：${esc(o.status||'pending')}<br>${o.created_at?new Date(o.created_at).toLocaleString('zh-TW'):''}</div></div><div class="actions"><button class="btn secondary" onclick="viewOrder('${o.id}')">查看</button><select onchange="updateOrder('${o.id}',this.value)"><option value="pending" ${o.status==='pending'?'selected':''}>待處理</option><option value="confirmed" ${o.status==='confirmed'?'selected':''}>已確認</option><option value="arrived" ${o.status==='arrived'?'selected':''}>已到貨</option><option value="shipped" ${o.status==='shipped'?'selected':''}>已出貨</option><option value="completed" ${o.status==='completed'?'selected':''}>已完成</option><option value="cancelled" ${o.status==='cancelled'?'selected':''}>已取消</option></select></div></div></div>`).join('')}
+function viewOrder(id){const o=orders.find(x=>x.id===id);if(!o)return;$("modalContent").innerHTML=`<div class="meta">訂單號：${esc(o.order_no)}<br>姓名：${esc(o.name)}<br>電話：${esc(o.phone)}<br>IG：${esc(o.instagram)}<br>超商：${esc(o.store)} ${esc(o.store_name)}<br>地址：${esc(o.store_address)}<br>備註：${esc(o.note)}</div><div class="order-items">${esc(JSON.stringify(o.items,null,2))}</div>`;$("modal").style.display='flex'}
+async function updateOrder(id,status){try{await authApi("orders?id=eq."+encodeURIComponent(id),{method:"PATCH",headers:{"Prefer":"return=minimal"},body:JSON.stringify({status})});await loadOrders()}catch(x){alert('訂單更新失敗：'+x.message)}}
+function switchTab(id){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));document.querySelectorAll('.tab-panel').forEach(s=>s.style.display=s.id===id?'block':'none')}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));$("loginBtn").onclick=login;$("password").addEventListener('keydown',e=>{if(e.key==='Enter')login()});$("email").addEventListener('keydown',e=>{if(e.key==='Enter')login()});$("logout").onclick=()=>{sessionStorage.clear();location.reload()};$("saveProduct").onclick=saveProduct;$("newProduct").onclick=resetForm;$("refreshProducts").onclick=loadProducts;$("refreshOrders").onclick=loadOrders;$("productSearch").oninput=renderProducts;$("productFilter").onchange=renderProducts;$("orderFilter").onchange=renderOrders;$("closeModal").onclick=()=>$("modal").style.display='none';$("modal").onclick=e=>{if(e.target.id==='modal')$("modal").style.display='none'};
+if(token())showApp();
+</script>
+</body>
+</html>
