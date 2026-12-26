@@ -161,9 +161,19 @@ function parseOrderText(text, products){
       };
     }
 
-    const matches=products.filter(
+    let variant='';
+    let matches=products.filter(
       p=>String(p.name||'').trim()===name
     );
+
+    /* 款式格式：商品名稱【款式】 */
+    const vm=name.match(/^(.+)【([^【】]+)】$/);
+    if(matches.length===0&&vm){
+      variant=vm[2].trim();
+      matches=products.filter(
+        p=>String(p.name||'').trim()===vm[1].trim()
+      );
+    }
 
     if(matches.length===0){
       return {
@@ -180,7 +190,9 @@ function parseOrderText(text, products){
     }
 
     items.push({
+      id:matches[0].id,
       product_id:matches[0].id,
+      variant,
       qty
     });
   }
