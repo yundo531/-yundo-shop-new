@@ -155,5 +155,6 @@ for(let [label,auth] of [['只送 apikey',false],['apikey＋Bearer',true]]){for(
 P('\n判讀：HTTP 200 且 0 筆 = 權限(RLS)擋住或沒有已上架商品；401/403 = key 或權限問題；404 = 資料表不存在（尚未執行 yundo-v11.sql）；連線失敗 = 網路／CORS／網址錯誤。')}
 function info(){document.getElementById('app').innerHTML='<div class="wrap page"><div class="eyebrow">YUNDO GUIDE</div><h1>購物須知</h1><div class="infoCards"><div class="infoCard"><h3>現貨／預購</h3><p>到貨時間以商品頁標示與到貨通知為準。</p></div><div class="infoCard"><h3>批發零售</h3><p>紜朵同時提供零售與批發貨源。大量採購、團購或代理需求請直接私訊詢問。</p></div><div class="infoCard"><h3>下單方式</h3><p>本賣場為先匯款制：選好商品建立訂單，複製內容傳給 LINE 小幫手，紜朵確認後通知你出貨；訂單進度與任何問題，都可以找 LINE 小幫手協助。</p></div></div><div class="notice" style="margin-top:30px">商品圖片、款式、價格與供應狀態以各商品頁為準；海外連線商品可能因供應狀況調整。</div></div>'}
 addEventListener('hashchange',render);save();load();
-</script><script src="/payment.js"></script></body></html>
+</script><script src="/payment.js"></script><script>/* LINE 訂單訊息排版（帳號仍由 payment.js 提供） */
+(function(){var base=serverText;serverText=function(r,n){return base(r,n).replace('您好，我想下單：\n','您好，我想下單：\n\n').replace('\n\n【匯款資訊】','\n\n本賣場採先匯款制，下單後請於 3 天內完成匯款。\n\n【匯款資訊】').replace('（代號 808）','（808）').replace('請於下單後 3 天內匯款\n','')}})();</script></body></html>
 <script async data-explicit-opt-in="true" data-deployment-id="dpl_63WRcK5BveQeFAMGsYWZYeUdjdum" src="https://vercel.live/_next-live/feedback/feedback.js"></script>
