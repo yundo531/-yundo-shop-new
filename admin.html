@@ -70,3 +70,53 @@ route();
 </script>
 </body>
 </html>
+<script>
+/* 紜朵 經營頁 */
+(function biz(){
+ var tabs=document.querySelector('.tabs'),main=document.querySelector('main');
+ if(!tabs||!main||tabs.querySelector('[data-tab="biz"]'))return;
+ var b=document.createElement('button');b.className='tab';b.dataset.tab='biz';b.textContent='經營';tabs.insertBefore(b,tabs.children[2]||null);
+ var s=document.createElement('section');s.id='biz';s.className='tab-panel';s.style.display='none';main.appendChild(s);
+ var OK=['buying','preparing','arrived','shipped','completed','confirmed','processing'];
+ function money(n){return 'NT$'+Math.round(n||0).toLocaleString('en-US')}
+ function day(t){return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Taipei'}).format(new Date(t))}
+ function amt(o){return Number(o.total||o.total_amount||0)}
+ function sum(a){return a.reduce(function(t,o){return t+amt(o)},0)}
+ function box(title,items){return '<div class="panel"><h2>'+title+'</h2><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">'+items.map(function(x){return '<div class="card"><div class="meta" style="margin:0">'+x[0]+'</div><div style="font-size:22px;font-weight:700;overflow-wrap:anywhere">'+x[1]+'</div></div>'}).join('')+'</div></div>'}
+ function list(title,a){return '<div class="panel"><h2>'+title+'</h2>'+(a.length?a.map(function(t){return '<div class="meta">'+esc(t)+'</div>'}).join(''):'<div class="meta">目前沒有</div>')+'</div>'}
+ var busy=false;
+ function load(){
+  if(busy)return;busy=true;s.innerHTML='<div class="panel">讀取中…</div>';
+  Promise.all([
+   authApi('rpc/yundo_shop',{method:'POST',body:JSON.stringify({p_action:'list'})}),
+   authApi('products?select=name,status,lifecycle,published,deadline,stock,reserved_stock,variants,low_stock_threshold'),
+   authApi('orders?select=status,total,total_amount,created_at')
+  ]).then(function(r){
+   var st=r[0].stats||{},P=r[1]||[],O=r[2]||[],now=Date.now(),today=day(now);
+   var done=O.filter(function(o){return OK.indexOf(o.status)>=0});
+   var wait=O.filter(function(o){return o.status==='pending'||o.status==='new'});
+   var life=function(v){return P.filter(function(p){return p.lifecycle===v}).length};
+   var on=P.filter(function(p){return p.published});
+   var soon=on.filter(function(p){var d=p.deadline&&Date.parse(p.deadline);return d>now&&d<=now+3*864e5});
+   var past=P.filter(function(p){return p.deadline&&Date.parse(p.deadline)<=now});
+   var units=0,out=[],low=[];
+   on.filter(function(p){return p.status==='現貨'}).forEach(function(p){
+    var v=p.variants||[];
+    if(!v.length&&p.stock==null)return;
+    var n=v.length?v.reduce(function(t,x){return t+Math.max(0,(+x.stock||0)-(+x.reserved||0))},0):Math.max(0,p.stock-(p.reserved_stock||0));
+    units+=n;if(n<=0)out.push(p.name);else if(n<=(p.low_stock_threshold==null?3:p.low_stock_threshold))low.push(p.name+'（剩 '+n+'）');
+   });
+   var dl=function(p){return p.name+'（'+day(p.deadline)+'）'};
+   s.innerHTML=box('營業額（已確認訂單）',[['今日下單',money(sum(done.filter(function(o){return day(o.created_at)===today})))],['本月下單',money(sum(done.filter(function(o){return day(o.created_at).slice(0,7)===today.slice(0,7)})))],['累計',money(sum(done))],['待確認金額',money(sum(wait))]])
+    +box('訂單',[['全部',O.length],['待確認',wait.length],['進行中',done.filter(function(o){return o.status!=='completed'}).length],['已完成',O.filter(function(o){return o.status==='completed'}).length],['取消',O.filter(function(o){return o.status==='cancelled'}).length],['預估毛利（有成本者）',money(st['預估毛利（有成本者）'])]])
+    +box('商品與庫存',[['商品數',P.length],['上架中',on.length],['暫停',life('paused')],['草稿',life('draft')],['現貨可售件數',units],['缺貨商品',out.length],['即將截止（3 天內）',soon.length],['已截止',past.length]])
+    +list('即將截止',soon.map(dl))+list('已截止',past.map(dl))+list('缺貨／低庫存',out.map(function(n){return n+'（缺貨）'}).concat(low))
+    +list('熱賣商品',(r[0].hot||[]).map(function(h){return h.name+' × '+h.n}))
+    +'<button type="button" class="btn secondary" style="width:100%">重新整理</button>';
+   s.lastChild.onclick=load;
+  }).catch(function(){s.innerHTML='<div class="panel">讀取失敗，請登出後重新登入。<div class="actions"><button type="button" class="btn secondary">再試一次</button></div></div>';s.querySelector('button').onclick=load}).then(function(){busy=false});
+ }
+ b.onclick=function(){switchTab('biz');load()};
+})();
+</script>
+
